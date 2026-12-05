@@ -198,7 +198,6 @@
       transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    /* Tela de Boas-Vindas (com Saudação Dinâmica e Seletor de Temas) */
     .welcome-screen {
       position: fixed;
       inset: 0;
@@ -982,7 +981,6 @@
       color: var(--accent-text);
     }
 
-    /* Simulador de App Telefone (Modal para demonstração no PC) */
     .phone-sim-backdrop {
       position: fixed;
       inset: 0;
@@ -1244,7 +1242,7 @@
 </head>
 <body>
 
-  <!-- Tela de Boas-Vindas (com Saudação Dinâmica e Seletor de Temas) -->
+  <!-- Tela de Boas-Vindas -->
   <div class="welcome-screen" id="welcomeScreen">
     <div class="welcome-center">
       <h2 class="welcome-greeting" id="welcomeGreeting">Bem-vindo</h2>
@@ -1584,7 +1582,7 @@
           </div>
 
           <div class="dev-filters-bar">
-            <input type="search" id="devSearchInput" placeholder="Buscar por nome, e-mail, cidade ou curso..." />
+            <input type="search" id="devSearchInput" placeholder="Buscar por nome, e-mail, cidade, tema ou curso..." />
             <div class="filter-pills" id="devFilterPills">
               <button type="button" class="filter-pill active" data-filter="Todos">Todos</button>
               <button type="button" class="filter-pill" data-filter="Cadastrado">Cadastrados</button>
@@ -1791,6 +1789,10 @@
     const themeCycleDot = document.getElementById('themeCycleDot');
     let indiceTemaAtual = 0;
 
+    function obterTemaAtivoAtual() {
+      return THEMES[indiceTemaAtual] || THEMES[0];
+    }
+
     function aplicarTemaPorIndice(idx) {
       indiceTemaAtual = (idx + THEMES.length) % THEMES.length;
       const temaObj = THEMES[indiceTemaAtual];
@@ -1820,7 +1822,7 @@
     const idxInicial = THEMES.findIndex(t => t.id === temaSalvo);
     aplicarTemaPorIndice(idxInicial >= 0 ? idxInicial : 0);
 
-    // Simulador do App Telefone
+    // Simulador do App Telefone com contagem 1... 2...
     const phoneSimModal = document.getElementById('phoneSimModal');
     const openPhoneSimBtn = document.getElementById('openPhoneSimBtn');
     const closePhoneSimBtn = document.getElementById('closePhoneSimBtn');
@@ -1828,10 +1830,18 @@
     const phoneSimStatus = document.getElementById('phoneSimStatus');
     const startCallSimBtn = document.getElementById('startCallSimBtn');
     const hangupCallSimBtn = document.getElementById('hangupCallSimBtn');
-    let callSimTimer = null;
+    let callConnectTimer = null;
+    let callCountInterval = null;
+
+    function limparTimersChamada() {
+      clearTimeout(callConnectTimer);
+      clearInterval(callCountInterval);
+      callConnectTimer = null;
+      callCountInterval = null;
+    }
 
     function resetarSimuladorTelefone() {
-      clearTimeout(callSimTimer);
+      limparTimersChamada();
       phoneSimNumberDisplay.textContent = EMPRESA_FONE;
       phoneSimStatus.textContent = 'Pronto para chamada simulada';
       phoneSimStatus.classList.remove('calling');
@@ -1856,23 +1866,32 @@
 
     document.querySelectorAll('.phone-key').forEach(key => {
       key.addEventListener('click', () => {
+        limparTimersChamada();
+        phoneSimStatus.classList.remove('calling');
+        phoneSimStatus.textContent = 'Digitando número';
         const atual = phoneSimNumberDisplay.textContent;
         phoneSimNumberDisplay.textContent = atual === EMPRESA_FONE ? key.dataset.digit : atual + key.dataset.digit;
       });
     });
 
     startCallSimBtn.addEventListener('click', () => {
-      clearTimeout(callSimTimer);
+      limparTimersChamada();
       const numero = phoneSimNumberDisplay.textContent;
       phoneSimStatus.textContent = `Chamando ${numero}...`;
       phoneSimStatus.classList.add('calling');
-      callSimTimer = setTimeout(() => {
-        phoneSimStatus.textContent = `Em chamada com IntelliSense Tech (${numero})`;
-      }, 1500);
+
+      callConnectTimer = setTimeout(() => {
+        let segundos = 1;
+        phoneSimStatus.textContent = `${segundos}...`;
+        callCountInterval = setInterval(() => {
+          segundos += 1;
+          phoneSimStatus.textContent = `${segundos}...`;
+        }, 1000);
+      }, 1200);
     });
 
     hangupCallSimBtn.addEventListener('click', () => {
-      clearTimeout(callSimTimer);
+      limparTimersChamada();
       phoneSimStatus.textContent = 'Chamada encerrada';
       phoneSimStatus.classList.remove('calling');
     });
@@ -2027,9 +2046,11 @@
       if (confirm('Deseja remover este cadastro?')) {
         if (editIndex === index) sairModoEdicao();
         const removido = cadastrosAtivos[index];
+        const temaAtual = obterTemaAtivoAtual().name;
 
         historicoRegistros.unshift({
           ...removido,
+          temaUsado: removido.temaUsado || temaAtual,
           acao: 'Removido',
           registradoEm: new Date().toLocaleString('pt-BR')
         });
@@ -2140,6 +2161,7 @@
           item.nome,
           item.email,
           item.perfil,
+          item.temaUsado,
           item.curso,
           item.stack,
           item.disciplina,
@@ -2167,6 +2189,10 @@
           ? `<span class="status-deleted">Removido</span>`
           : `<span class="status-active">${escapeHtml(item.acao || 'Cadastrado')}</span>`;
 
+        const temaDetalhe = item.temaUsado
+          ? `<br><strong>Tema ao salvar:</strong> ${escapeHtml(item.temaUsado)}`
+          : '';
+
         div.innerHTML = `
           <div class="record-info">
             <h3>
@@ -2178,6 +2204,7 @@
               <strong>Nascimento:</strong> ${escapeHtml(formatarDataBR(item.nascimento))} &nbsp;|&nbsp;
               <strong>E-mail:</strong> ${escapeHtml(item.email)}
               ${extras ? `<br>${escapeHtml(extras)}` : ''}
+              ${temaDetalhe}
               ${item.registradoEm ? `<br><small>Data/Hora: ${escapeHtml(item.registradoEm)}</small>` : ''}
             </div>
             ${item.observacoes ? `<div class="record-bio">"${escapeHtml(item.observacoes)}"</div>` : ''}
@@ -2226,6 +2253,7 @@
         'Detalhe Categoria',
         'Telefone',
         'Cidade/Estado',
+        'Tema ao Salvar',
         'Observacoes',
         'Data/Hora Registro'
       ];
@@ -2244,6 +2272,7 @@
           detalheCat,
           item.telefone || '',
           item.cidade || '',
+          item.temaUsado || '',
           (item.observacoes || '').replace(/\r?\n/g, ' '),
           item.registradoEm || ''
         ].map(valor => `"${String(valor).replace(/"/g, '""')}"`).join(';');
@@ -2273,6 +2302,7 @@
       await carregarDadosNuvem(true);
 
       const perfil = perfilSelect.value;
+      const temaUsado = obterTemaAtivoAtual().name;
 
       const dados = {
         nome: document.getElementById('nome').value.trim(),
@@ -2285,7 +2315,8 @@
         outroPerfil: perfil === 'Outro' ? document.getElementById('outroPerfil').value.trim() : '',
         telefone: document.getElementById('telefone').value.trim(),
         cidade: document.getElementById('cidade').value.trim(),
-        observacoes: document.getElementById('observacoes').value.trim()
+        observacoes: document.getElementById('observacoes').value.trim(),
+        temaUsado
       };
 
       const agora = new Date().toLocaleString('pt-BR');
@@ -2293,11 +2324,11 @@
       if (editIndex !== null && cadastrosAtivos[editIndex]) {
         cadastrosAtivos[editIndex] = dados;
         historicoRegistros.unshift({ ...dados, acao: 'Editado', registradoEm: agora });
-        successBanner.innerHTML = '✦ <strong>Cadastro atualizado com sucesso!</strong>';
+        successBanner.innerHTML = `✦ <strong>Cadastro atualizado com sucesso!</strong> (Tema registrado: ${escapeHtml(temaUsado)})`;
       } else {
         cadastrosAtivos.unshift(dados);
         historicoRegistros.unshift({ ...dados, acao: 'Cadastrado', registradoEm: agora });
-        successBanner.innerHTML = '✦ <strong>Cadastro concluído com sucesso!</strong>';
+        successBanner.innerHTML = `✦ <strong>Cadastro concluído com sucesso!</strong> (Tema registrado: ${escapeHtml(temaUsado)})`;
       }
 
       await salvarDadosNuvem();
