@@ -198,7 +198,6 @@
       transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    /* Tela de Boas-Vindas + Criação Obrigatória de Perfil */
     .welcome-screen {
       position: fixed;
       inset: 0;
@@ -224,7 +223,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.15rem;
+      gap: 1.1rem;
       max-width: 480px;
       width: 100%;
       margin: auto;
@@ -725,7 +724,7 @@
     .profile-card-info p {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: 0.2rem;
+      margin-top: 0.25rem;
     }
 
     .edit-mode-bar {
@@ -1431,48 +1430,35 @@
 
       <form class="setup-profile-card" id="setupProfileForm" novalidate>
         <div class="setup-profile-title">Crie seu Perfil para Entrar</div>
-        <p class="setup-profile-desc">Obrigatório antes de acessar o site. Seu perfil será vinculado aos registros enviados.</p>
+        <p class="setup-profile-desc">Obrigatório antes de acessar o site. Seu perfil ficará vinculado aos registros enviados.</p>
 
         <div class="avatar-upload-row">
           <div class="avatar-preview" id="setupAvatarPreview">?</div>
           <div class="avatar-upload-actions">
             <label for="setupPhotoInput" class="btn-mini-file">Escolher foto de perfil</label>
             <input type="file" id="setupPhotoInput" accept="image/*" style="display: none;" />
-            <span class="badge-opt">Foto opcional (ou usa suas iniciais)</span>
+            <span class="badge-opt">Foto opcional (se não escolher, usa suas iniciais)</span>
           </div>
         </div>
 
         <div class="form-grid" style="gap: 0.85rem; margin-bottom: 0.4rem;">
           <div class="field full-width" id="field-setup-nome">
             <label for="setupNome">
-              Seu Nome
+              Nome Completo do Aluno
               <span class="badge-req">* Obrigatório</span>
             </label>
-            <input type="text" id="setupNome" placeholder="Ex.: Maria Clara" required />
-            <span class="error-msg">Digite seu nome para continuar.</span>
+            <input type="text" id="setupNome" placeholder="Digite seu nome completo" required />
+            <span class="error-msg">Digite o nome completo do aluno para continuar.</span>
           </div>
 
-          <div class="field" id="field-setup-cargo">
-            <label for="setupCargo">
-              Perfil / Atuação
+          <div class="field full-width">
+            <label for="setupTurma">
+              Turma
               <span class="badge-req">* Obrigatório</span>
             </label>
-            <select id="setupCargo" required>
-              <option value="">Selecione...</option>
-              <option value="Estudante">Estudante</option>
-              <option value="Tecnologia">Tecnologia</option>
-              <option value="Professor">Professor</option>
-              <option value="Visitante">Visitante</option>
+            <select id="setupTurma" required>
+              <option value="3 ano - Informática para Internet - Sala 16 - manhã">3 ano - Informática para Internet - Sala 16 - manhã</option>
             </select>
-            <span class="error-msg">Escolha seu perfil.</span>
-          </div>
-
-          <div class="field">
-            <label for="setupBio">
-              Bio / Observação
-              <span class="badge-opt">Opcional</span>
-            </label>
-            <input type="text" id="setupBio" placeholder="Ex.: Front-end, 2º ano..." />
           </div>
         </div>
 
@@ -1535,18 +1521,17 @@
     <!-- 2. Página Meu Perfil -->
     <section class="page-section" id="page-profile">
       <div class="page-header">
-        <span class="eyebrow">Usuário Atual</span>
+        <span class="eyebrow">Aluno</span>
         <h1>Meu Perfil</h1>
-        <p>Gerencie sua foto de perfil, atuação e informações exibidas nos registros.</p>
+        <p>Gerencie sua foto de perfil, nome completo e turma exibidos nos registros.</p>
       </div>
 
       <div class="form-card">
         <div class="profile-card-header">
           <div class="profile-card-avatar" id="pageProfileAvatar">?</div>
           <div class="profile-card-info">
-            <h2 id="pageProfileName">Usuário</h2>
-            <p id="pageProfileRole">Perfil</p>
-            <p id="pageProfileBio"></p>
+            <h2 id="pageProfileName">Aluno</h2>
+            <p id="pageProfileTurma">3 ano - Informática para Internet - Sala 16 - manhã</p>
           </div>
         </div>
 
@@ -1565,34 +1550,23 @@
               <input type="file" id="editPhotoInput" accept="image/*" />
             </div>
 
-            <div class="field" id="field-edit-nome">
+            <div class="field full-width" id="field-edit-nome">
               <label for="editProfileNome">
-                Nome
+                Nome Completo do Aluno
                 <span class="badge-req">* Obrigatório</span>
               </label>
               <input type="text" id="editProfileNome" required />
-              <span class="error-msg">Informe seu nome.</span>
-            </div>
-
-            <div class="field" id="field-edit-cargo">
-              <label for="editProfileCargo">
-                Perfil / Atuação
-                <span class="badge-req">* Obrigatório</span>
-              </label>
-              <select id="editProfileCargo" required>
-                <option value="Estudante">Estudante</option>
-                <option value="Tecnologia">Tecnologia</option>
-                <option value="Professor">Professor</option>
-                <option value="Visitante">Visitante</option>
-              </select>
+              <span class="error-msg">Informe o nome completo do aluno.</span>
             </div>
 
             <div class="field full-width">
-              <label for="editProfileBio">
-                Bio / Observação
-                <span class="badge-opt">Opcional</span>
+              <label for="editProfileTurma">
+                Turma
+                <span class="badge-req">* Obrigatório</span>
               </label>
-              <input type="text" id="editProfileBio" placeholder="Ex.: Desenvolvedor, 3º ano..." />
+              <select id="editProfileTurma" required>
+                <option value="3 ano - Informática para Internet - Sala 16 - manhã">3 ano - Informática para Internet - Sala 16 - manhã</option>
+              </select>
             </div>
           </div>
 
@@ -1862,7 +1836,7 @@
           </div>
 
           <div class="dev-filters-bar">
-            <input type="search" id="devSearchInput" placeholder="Buscar por nome, e-mail, autor, tema ou curso..." />
+            <input type="search" id="devSearchInput" placeholder="Buscar por nome, e-mail, aluno, turma, tema ou curso..." />
             <div class="filter-pills" id="devFilterPills">
               <button type="button" class="filter-pill active" data-filter="Todos">Todos</button>
               <button type="button" class="filter-pill" data-filter="Cadastrado">Cadastrados</button>
@@ -1917,8 +1891,9 @@
 
   <script>
     const FIREBASE_DB_URL = 'https://intellisense-portal-default-rtdb.firebaseio.com';
-    const THEME_KEY = 'portal_tema_v18';
-    const USER_PROFILE_KEY = 'portal_meu_perfil_v18';
+    const THEME_KEY = 'portal_tema_v19';
+    const USER_PROFILE_KEY = 'portal_meu_perfil_v19';
+    const TURMA_UNICA = '3 ano - Informática para Internet - Sala 16 - manhã';
     const DEV_PASS = '123';
     const DELETE_HISTORY_PASS = '321';
     const EMPRESA_FONE = '(86) 4002-8922';
@@ -1962,7 +1937,7 @@
 
     function renderizarAvatarElemento(container, foto, nome) {
       if (foto) {
-        container.innerHTML = `<img src="${foto}" alt="Foto de ${escapeHtml(nome || 'Usuário')}" />`;
+        container.innerHTML = `<img src="${foto}" alt="Foto de ${escapeHtml(nome || 'Aluno')}" />`;
       } else {
         container.textContent = obterIniciais(nome);
       }
@@ -1998,21 +1973,24 @@
 
     function atualizarVisaoMeuPerfil() {
       if (!meuPerfil) return;
+      const turma = meuPerfil.turma || TURMA_UNICA;
       renderizarAvatarElemento(document.getElementById('pageProfileAvatar'), meuPerfil.foto, meuPerfil.nome);
       document.getElementById('pageProfileName').textContent = meuPerfil.nome;
-      document.getElementById('pageProfileRole').textContent = meuPerfil.cargo;
-      document.getElementById('pageProfileBio').textContent = meuPerfil.bio ? `"${meuPerfil.bio}"` : '';
+      document.getElementById('pageProfileTurma').textContent = turma;
 
       document.getElementById('editProfileNome').value = meuPerfil.nome || '';
-      document.getElementById('editProfileCargo').value = meuPerfil.cargo || 'Estudante';
-      document.getElementById('editProfileBio').value = meuPerfil.bio || '';
+      document.getElementById('editProfileTurma').value = turma;
       fotoEditTemp = meuPerfil.foto || '';
     }
 
     function salvarPerfilLocal(perfilObj) {
-      meuPerfil = perfilObj;
+      meuPerfil = {
+        nome: perfilObj.nome,
+        turma: TURMA_UNICA,
+        foto: perfilObj.foto || ''
+      };
       try {
-        localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(perfilObj));
+        localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(meuPerfil));
       } catch (_) {}
       atualizarVisaoMeuPerfil();
     }
@@ -2038,33 +2016,18 @@
     document.getElementById('setupProfileForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const nome = setupNomeInput.value.trim();
-      const cargo = document.getElementById('setupCargo').value;
-      const bio = document.getElementById('setupBio').value.trim();
-
+      const turma = document.getElementById('setupTurma').value || TURMA_UNICA;
       const fNome = document.getElementById('field-setup-nome');
-      const fCargo = document.getElementById('field-setup-cargo');
 
-      let ok = true;
       if (nome.length < 2) {
         fNome.classList.add('error');
-        ok = false;
-      } else {
-        fNome.classList.remove('error');
+        return;
       }
-
-      if (!cargo) {
-        fCargo.classList.add('error');
-        ok = false;
-      } else {
-        fCargo.classList.remove('error');
-      }
-
-      if (!ok) return;
+      fNome.classList.remove('error');
 
       salvarPerfilLocal({
         nome,
-        cargo,
-        bio,
+        turma,
         foto: fotoSetupTemp || ''
       });
 
@@ -2086,8 +2049,7 @@
     document.getElementById('editProfileForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const nome = document.getElementById('editProfileNome').value.trim();
-      const cargo = document.getElementById('editProfileCargo').value;
-      const bio = document.getElementById('editProfileBio').value.trim();
+      const turma = document.getElementById('editProfileTurma').value || TURMA_UNICA;
       const fNome = document.getElementById('field-edit-nome');
 
       if (nome.length < 2) {
@@ -2098,8 +2060,7 @@
 
       salvarPerfilLocal({
         nome,
-        cargo,
-        bio,
+        turma,
         foto: fotoEditTemp || ''
       });
 
@@ -2114,8 +2075,13 @@
     try {
       const salvoPerfil = localStorage.getItem(USER_PROFILE_KEY);
       if (salvoPerfil) {
-        meuPerfil = JSON.parse(salvoPerfil);
-        if (meuPerfil && meuPerfil.nome && meuPerfil.cargo) {
+        const parsed = JSON.parse(salvoPerfil);
+        if (parsed && parsed.nome) {
+          meuPerfil = {
+            nome: parsed.nome,
+            turma: TURMA_UNICA,
+            foto: parsed.foto || ''
+          };
           atualizarVisaoMeuPerfil();
           document.getElementById('welcomeScreen').classList.add('hidden');
         }
@@ -2610,11 +2576,11 @@
       const avatarHtml = criador.foto
         ? `<img src="${criador.foto}" alt="${escapeHtml(criador.nome)}" />`
         : `<strong>${escapeHtml(obterIniciais(criador.nome))}</strong>`;
-      const cargoTexto = criador.cargo ? ` (${escapeHtml(criador.cargo)})` : '';
+      const turmaTexto = criador.turma ? ` • ${escapeHtml(criador.turma)}` : '';
       return `
         <div class="creator-chip">
           ${avatarHtml}
-          <span>Criado por: <strong>${escapeHtml(criador.nome)}</strong>${cargoTexto}</span>
+          <span>Aluno: <strong>${escapeHtml(criador.nome)}</strong>${turmaTexto}</span>
         </div>
       `;
     }
@@ -2696,7 +2662,7 @@
           item.perfil,
           item.temaUsado,
           item.criadoPor?.nome,
-          item.criadoPor?.cargo,
+          item.criadoPor?.turma,
           item.curso,
           item.stack,
           item.disciplina,
@@ -2803,8 +2769,8 @@
         'Telefone',
         'Cidade/Estado',
         'Tema ao Salvar',
-        'Criado Por',
-        'Perfil do Criador',
+        'Aluno Responsavel',
+        'Turma',
         'Observacoes',
         'Data/Hora Registro'
       ];
@@ -2825,7 +2791,7 @@
           item.cidade || '',
           item.temaUsado || '',
           item.criadoPor?.nome || '',
-          item.criadoPor?.cargo || '',
+          item.criadoPor?.turma || '',
           (item.observacoes || '').replace(/\r?\n/g, ' '),
           item.registradoEm || ''
         ].map(valor => `"${String(valor).replace(/"/g, '""')}"`).join(';');
@@ -2858,7 +2824,7 @@
       const temaUsado = obterTemaAtivoAtual().name;
       const criadorSnapshot = meuPerfil ? {
         nome: meuPerfil.nome,
-        cargo: meuPerfil.cargo,
+        turma: meuPerfil.turma || TURMA_UNICA,
         foto: meuPerfil.foto || ''
       } : null;
 
