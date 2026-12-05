@@ -941,6 +941,22 @@
       cursor: pointer;
     }
 
+    .btn-reset-profile {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 0.95rem 1.4rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset-profile:hover {
+      background: rgba(201, 59, 59, 0.12);
+    }
+
     .success-banner {
       display: none;
       margin-top: 1.4rem;
@@ -1572,6 +1588,7 @@
 
           <div class="actions">
             <button type="submit" class="btn-submit">Salvar Meu Perfil</button>
+            <button type="button" class="btn-reset-profile" id="btnResetProfile">Resetar perfil</button>
           </div>
 
           <div class="success-banner" id="profileSavedBanner"></div>
@@ -1995,6 +2012,31 @@
       atualizarVisaoMeuPerfil();
     }
 
+    function resetarPerfilParaTelaInicial() {
+      meuPerfil = null;
+      fotoSetupTemp = '';
+      fotoEditTemp = '';
+
+      try {
+        localStorage.removeItem(USER_PROFILE_KEY);
+      } catch (_) {}
+
+      const setupForm = document.getElementById('setupProfileForm');
+      if (setupForm) setupForm.reset();
+      document.getElementById('setupTurma').value = TURMA_UNICA;
+      document.getElementById('setupAvatarPreview').textContent = '?';
+      document.getElementById('field-setup-nome').classList.remove('error');
+
+      document.getElementById('pageProfileAvatar').textContent = '?';
+      document.getElementById('pageProfileName').textContent = 'Aluno';
+      document.getElementById('pageProfileTurma').textContent = TURMA_UNICA;
+      document.getElementById('editProfileNome').value = '';
+      document.getElementById('editPhotoInput').value = '';
+
+      document.getElementById('welcomeScreen').classList.remove('hidden');
+      document.getElementById('welcomeScreen').scrollTop = 0;
+    }
+
     const setupPhotoInput = document.getElementById('setupPhotoInput');
     const setupAvatarPreview = document.getElementById('setupAvatarPreview');
     const setupNomeInput = document.getElementById('setupNome');
@@ -2070,6 +2112,10 @@
       setTimeout(() => {
         banner.style.display = 'none';
       }, 3500);
+    });
+
+    document.getElementById('btnResetProfile').addEventListener('click', () => {
+      resetarPerfilParaTelaInicial();
     });
 
     try {
@@ -2243,7 +2289,6 @@
     const idxInicial = THEMES.findIndex(t => t.id === temaSalvo);
     aplicarTemaPorIndice(idxInicial >= 0 ? idxInicial : 0);
 
-    // Simulador do App Telefone com contagem 1... 2...
     const phoneSimModal = document.getElementById('phoneSimModal');
     const openPhoneSimBtn = document.getElementById('openPhoneSimBtn');
     const closePhoneSimBtn = document.getElementById('closePhoneSimBtn');
@@ -2317,7 +2362,6 @@
       phoneSimStatus.classList.remove('calling');
     });
 
-    // Cálculo automático de idade
     const nascimentoInput = document.getElementById('nascimento');
     const ageHintText = document.getElementById('ageHintText');
 
