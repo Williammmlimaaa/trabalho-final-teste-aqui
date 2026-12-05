@@ -198,6 +198,7 @@
       transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
     }
 
+    /* Tela de Boas-Vindas (com Saudação Dinâmica e Seletor de Temas) */
     .welcome-screen {
       position: fixed;
       inset: 0;
@@ -209,6 +210,7 @@
       align-items: center;
       justify-content: center;
       padding: 2rem;
+      text-align: center;
       transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
@@ -222,7 +224,23 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.6rem;
+      gap: 1.35rem;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .welcome-greeting {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      font-weight: 700;
+      color: var(--accent-light);
+      line-height: 1.2;
+    }
+
+    .welcome-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: -0.7rem;
     }
 
     .welcome-logo-box {
@@ -261,11 +279,79 @@
       color: var(--text-muted);
     }
 
+    .welcome-theme-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.1rem;
+    }
+
+    .welcome-theme-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .theme-cycle-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: inset 0 0 0 1px var(--accent-soft);
+    }
+
+    .theme-arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--accent-light);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .theme-arrow-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .theme-current-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 145px;
+      justify-content: center;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent-light);
+    }
+
+    .theme-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
     .btn-iniciar {
       background: var(--accent);
       color: var(--accent-text);
       border: none;
-      padding: 1rem 3rem;
+      padding: 0.98rem 3rem;
       border-radius: 50px;
       font-family: var(--font-body);
       font-weight: 700;
@@ -273,6 +359,11 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
+      margin-top: 0.25rem;
+    }
+
+    .btn-iniciar:hover {
+      box-shadow: 0 0 0 4px var(--accent-soft);
     }
 
     .container {
@@ -507,67 +598,6 @@
     .page-header {
       text-align: center;
       margin-bottom: 1.8rem;
-    }
-
-    .theme-page-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 1.8rem 1rem;
-    }
-
-    .theme-cycle-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.9rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 999px;
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      box-shadow: inset 0 0 0 1px var(--accent-soft);
-    }
-
-    .theme-arrow-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--accent-light);
-      font-size: 1.2rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .theme-arrow-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .theme-current-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 170px;
-      justify-content: center;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--accent-light);
-    }
-
-    .theme-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .form-card {
@@ -1214,9 +1244,12 @@
 </head>
 <body>
 
-  <!-- Tela de Boas-Vindas -->
+  <!-- Tela de Boas-Vindas (com Saudação Dinâmica e Seletor de Temas) -->
   <div class="welcome-screen" id="welcomeScreen">
     <div class="welcome-center">
+      <h2 class="welcome-greeting" id="welcomeGreeting">Bem-vindo</h2>
+      <p class="welcome-sub" id="welcomeClockInfo">IntelliSense Tech</p>
+
       <div class="welcome-logo-box" aria-label="Logo IntelliSense Tech">
         <svg class="welcome-logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2" style="color: var(--accent);" opacity="0.85"/>
@@ -1226,6 +1259,18 @@
         <div class="welcome-logo-text">
           <strong>IntelliSense</strong>
           <span>Tech</span>
+        </div>
+      </div>
+
+      <div class="welcome-theme-block">
+        <span class="welcome-theme-label">Tema do portal</span>
+        <div class="theme-cycle-bar">
+          <button type="button" class="theme-arrow-btn" id="prevThemeBtn" aria-label="Tema anterior">←</button>
+          <div class="theme-current-label">
+            <span class="theme-dot" id="themeCycleDot"></span>
+            <span id="themeCycleName">Verde escuro</span>
+          </div>
+          <button type="button" class="theme-arrow-btn" id="nextThemeBtn" aria-label="Próximo tema">→</button>
         </div>
       </div>
 
@@ -1239,7 +1284,6 @@
       <nav class="nav-pills" aria-label="Navegação do site">
         <button type="button" class="nav-btn active" data-page="home">Início</button>
         <button type="button" class="nav-btn" data-page="form">Formulário</button>
-        <button type="button" class="nav-btn" data-page="themes">Temas</button>
         <button type="button" class="nav-btn" data-page="contacts">Contatos</button>
         <button type="button" class="nav-btn" data-page="dev">Desenvolvedor</button>
       </nav>
@@ -1436,27 +1480,7 @@
       </div>
     </section>
 
-    <!-- 3. Página Exclusiva de Temas -->
-    <section class="page-section" id="page-themes">
-      <div class="page-header">
-        <span class="eyebrow">Personalização</span>
-        <h1>Temas</h1>
-        <p>Use a seta para avançar ou voltar entre os temas disponíveis.</p>
-      </div>
-
-      <div class="form-card theme-page-box">
-        <div class="theme-cycle-bar">
-          <button type="button" class="theme-arrow-btn" id="prevThemeBtn" aria-label="Tema anterior">←</button>
-          <div class="theme-current-label">
-            <span class="theme-dot" id="themeCycleDot"></span>
-            <span id="themeCycleName">Verde escuro</span>
-          </div>
-          <button type="button" class="theme-arrow-btn" id="nextThemeBtn" aria-label="Próximo tema">→</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Página Contatos -->
+    <!-- 3. Página Contatos -->
     <section class="page-section" id="page-contacts">
       <div class="page-header">
         <span class="eyebrow">Atendimento</span>
@@ -1502,7 +1526,7 @@
       </div>
     </section>
 
-    <!-- 5. Página Desenvolvedor -->
+    <!-- 4. Página Desenvolvedor -->
     <section class="page-section" id="page-dev">
       <div class="page-header">
         <span class="eyebrow">Área Restrita</span>
@@ -1707,16 +1731,34 @@
     }
 
     const heroClockText = document.getElementById('heroClockText');
-    function atualizarRelogio() {
+    const welcomeGreeting = document.getElementById('welcomeGreeting');
+    const welcomeClockInfo = document.getElementById('welcomeClockInfo');
+
+    function obterSaudacaoPorHora(hora) {
+      if (hora >= 5 && hora < 12) return 'Bom dia';
+      if (hora >= 12 && hora < 18) return 'Boa tarde';
+      return 'Boa noite';
+    }
+
+    function atualizarRelogioESaudacao() {
       const agora = new Date();
-      heroClockText.textContent = agora.toLocaleTimeString('pt-BR', {
+      const horaFormatada = agora.toLocaleTimeString('pt-BR', {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit'
       });
+      const horaCurta = agora.toLocaleTimeString('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      heroClockText.textContent = horaFormatada;
+      welcomeGreeting.textContent = obterSaudacaoPorHora(agora.getHours());
+      welcomeClockInfo.textContent = `IntelliSense Tech • ${horaCurta}`;
     }
-    atualizarRelogio();
-    setInterval(atualizarRelogio, 1000);
+
+    atualizarRelogioESaudacao();
+    setInterval(atualizarRelogioESaudacao, 1000);
 
     const navButtons = document.querySelectorAll('.nav-btn');
     const pageSections = document.querySelectorAll('.page-section');
