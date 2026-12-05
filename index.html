@@ -667,6 +667,17 @@
       gap: 0.45rem;
     }
 
+    .age-hint {
+      font-size: 0.78rem;
+      color: var(--accent-light);
+      min-height: 1.1rem;
+      font-weight: 500;
+    }
+
+    .age-hint.warn {
+      color: var(--danger);
+    }
+
     .conditional-box {
       display: none;
       grid-column: 1 / -1;
@@ -919,6 +930,11 @@
       font-size: 0.84rem;
       padding: 0.36rem 0.62rem;
       border-radius: 8px;
+    }
+
+    .btn-icon.remove:hover {
+      border-color: var(--danger);
+      color: var(--danger);
     }
 
     .contact-grid {
@@ -1362,6 +1378,7 @@
                 <span class="badge-req">* Obrigatório</span>
               </label>
               <input type="date" id="nascimento" required />
+              <span class="age-hint" id="ageHintText"></span>
               <span class="error-msg">Selecione uma data de nascimento válida.</span>
             </div>
 
@@ -1639,6 +1656,7 @@
     const FIREBASE_DB_URL = 'https://intellisense-portal-default-rtdb.firebaseio.com';
     const THEME_KEY = 'portal_tema_v17';
     const DEV_PASS = '123';
+    const DELETE_HISTORY_PASS = '321';
     const EMPRESA_FONE = '(86) 4002-8922';
 
     const THEMES = [
@@ -1896,6 +1914,49 @@
       phoneSimStatus.classList.remove('calling');
     });
 
+    // Cálculo automático de idade
+    const nascimentoInput = document.getElementById('nascimento');
+    const ageHintText = document.getElementById('ageHintText');
+
+    function atualizarCalculoIdade() {
+      const valor = nascimentoInput.value;
+      if (!valor) {
+        ageHintText.textContent = '';
+        ageHintText.classList.remove('warn');
+        return;
+      }
+
+      const partes = valor.split('-').map(Number);
+      if (partes.length !== 3) {
+        ageHintText.textContent = '';
+        return;
+      }
+
+      const [ano, mes, dia] = partes;
+      const nascDate = new Date(ano, mes - 1, dia);
+      const hoje = new Date();
+      const hojeSemHora = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+
+      if (nascDate > hojeSemHora) {
+        ageHintText.textContent = 'Data no futuro — verifique a data informada';
+        ageHintText.classList.add('warn');
+        return;
+      }
+
+      let idade = hoje.getFullYear() - ano;
+      const mesAtual = hoje.getMonth() + 1;
+      const diaAtual = hoje.getDate();
+      if (mesAtual < mes || (mesAtual === mes && diaAtual < dia)) {
+        idade -= 1;
+      }
+
+      ageHintText.classList.remove('warn');
+      ageHintText.textContent = idade === 1 ? 'Idade calculada: 1 ano' : `Idade calculada: ${idade} anos`;
+    }
+
+    nascimentoInput.addEventListener('change', atualizarCalculoIdade);
+    nascimentoInput.addEventListener('input', atualizarCalculoIdade);
+
     const perfilSelect = document.getElementById('perfil');
     const condEstudante = document.getElementById('cond-estudante');
     const condTech = document.getElementById('cond-tech');
@@ -2009,6 +2070,7 @@
       submitBtn.textContent = 'Concluir Cadastro';
       form.reset();
       atualizarCamposCondicionais();
+      atualizarCalculoIdade();
       document.querySelectorAll('.field, .conditional-box').forEach(el => el.classList.remove('error'));
     }
 
@@ -2026,6 +2088,7 @@
       perfilSelect.value = item.perfil || '';
 
       atualizarCamposCondicionais();
+      atualizarCalculoIdade();
 
       document.getElementById('curso').value = item.curso || '';
       document.getElementById('stack').value = item.stack || '';
@@ -2064,6 +2127,24 @@
           renderizarHistorico();
         }
       }
+    }
+
+    async function apagarRegistroHistorico(registroAlvo) {
+      const senhaDigitada = prompt('Digite a senha para apagar este item do histórico:');
+      if (senhaDigitada === null) return;
+
+      if (senhaDigitada !== DELETE_HISTORY_PASS) {
+        alert('Senha incorreta. O item do histórico não foi apagado.');
+        return;
+      }
+
+      const idxReal = historicoRegistros.indexOf(registroAlvo);
+      if (idxReal === -1) return;
+
+      historicoRegistros.splice(idxReal, 1);
+      await salvarDadosNuvem();
+      atualizarEstatisticasDev();
+      renderizarHistorico();
     }
 
     function montarDetalhesExtras(item) {
@@ -2193,23 +2274,36 @@
           ? `<br><strong>Tema ao salvar:</strong> ${escapeHtml(item.temaUsado)}`
           : '';
 
-        div.innerHTML = `
-          <div class="record-info">
-            <h3>
-              ${escapeHtml(item.nome)}
-              <span class="record-badge">${escapeHtml(item.perfil)}</span>
-              ${badgeStatus}
-            </h3>
-            <div class="record-meta">
-              <strong>Nascimento:</strong> ${escapeHtml(formatarDataBR(item.nascimento))} &nbsp;|&nbsp;
-              <strong>E-mail:</strong> ${escapeHtml(item.email)}
-              ${extras ? `<br>${escapeHtml(extras)}` : ''}
-              ${temaDetalhe}
-              ${item.registradoEm ? `<br><small>Data/Hora: ${escapeHtml(item.registradoEm)}</small>` : ''}
-            </div>
-            ${item.observacoes ? `<div class="record-bio">"${escapeHtml(item.observacoes)}"</div>` : ''}
+        const info = document.createElement('div');
+        info.className = 'record-info';
+        info.innerHTML = `
+          <h3>
+            ${escapeHtml(item.nome)}
+            <span class="record-badge">${escapeHtml(item.perfil)}</span>
+            ${badgeStatus}
+          </h3>
+          <div class="record-meta">
+            <strong>Nascimento:</strong> ${escapeHtml(formatarDataBR(item.nascimento))} &nbsp;|&nbsp;
+            <strong>E-mail:</strong> ${escapeHtml(item.email)}
+            ${extras ? `<br>${escapeHtml(extras)}` : ''}
+            ${temaDetalhe}
+            ${item.registradoEm ? `<br><small>Data/Hora: ${escapeHtml(item.registradoEm)}</small>` : ''}
           </div>
+          ${item.observacoes ? `<div class="record-bio">"${escapeHtml(item.observacoes)}"</div>` : ''}
         `;
+
+        const actions = document.createElement('div');
+        actions.className = 'record-actions';
+
+        const btnDeleteHist = document.createElement('button');
+        btnDeleteHist.type = 'button';
+        btnDeleteHist.className = 'btn-icon remove';
+        btnDeleteHist.title = 'Apagar do histórico (pede senha)';
+        btnDeleteHist.textContent = '✕';
+        btnDeleteHist.addEventListener('click', () => apagarRegistroHistorico(item));
+
+        actions.append(btnDeleteHist);
+        div.append(info, actions);
         fragment.appendChild(div);
       });
 
