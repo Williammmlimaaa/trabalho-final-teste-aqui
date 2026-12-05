@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark-green">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    :root, [data-theme="dark-green"] {
+    :root, [data-theme="light"] {
+      --bg-base: #ffffff;
+      --bg-gradient: radial-gradient(circle at 15% 15%, #ffffff 0%, #f8f7f4 60%, #f0ede6 100%);
+      --card-bg: rgba(255, 255, 255, 0.97);
+      --card-border: rgba(156, 122, 68, 0.25);
+      --input-bg: #fcfbf9;
+      --accent: #9c7a44;
+      --accent-soft: rgba(156, 122, 68, 0.12);
+      --accent-light: #5c4521;
+      --accent-text: #ffffff;
+      --text-main: #1f1e1b;
+      --text-muted: #6e6a61;
+      --danger: #c93b3b;
+      --success: #257a55;
+      --select-bg: #ffffff;
+      --shadow-card: 0 14px 28px rgba(45, 38, 25, 0.07);
+      --hero-overlay: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 246, 240, 0.80) 55%, rgba(242, 238, 229, 0.90) 100%);
+      --clock-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    [data-theme="dark-green"] {
       --bg-base: #0b1410;
       --bg-gradient: radial-gradient(circle at 20% 10%, #172e24 0%, #0b1410 60%, #070d0a 100%);
       --card-bg: rgba(16, 31, 24, 0.94);
@@ -129,26 +149,6 @@
       --clock-bg: rgba(22, 10, 38, 0.88);
     }
 
-    [data-theme="light"] {
-      --bg-base: #f7f5f0;
-      --bg-gradient: radial-gradient(circle at 15% 15%, #ffffff 0%, #f4f1ea 60%, #eae5da 100%);
-      --card-bg: rgba(255, 255, 255, 0.96);
-      --card-border: rgba(168, 134, 84, 0.28);
-      --input-bg: #faf9f6;
-      --accent: #9c7a44;
-      --accent-soft: rgba(156, 122, 68, 0.12);
-      --accent-light: #5c4521;
-      --accent-text: #ffffff;
-      --text-main: #1f1e1b;
-      --text-muted: #6e6a61;
-      --danger: #c93b3b;
-      --success: #257a55;
-      --select-bg: #ffffff;
-      --shadow-card: 0 14px 28px rgba(45, 38, 25, 0.07);
-      --hero-overlay: linear-gradient(135deg, rgba(250, 248, 244, 0.92) 0%, rgba(244, 240, 232, 0.78) 55%, rgba(238, 232, 221, 0.90) 100%);
-      --clock-bg: rgba(255, 255, 255, 0.92);
-    }
-
     [data-theme="dark"] {
       --bg-base: #0c0d10;
       --bg-gradient: radial-gradient(circle at 20% 12%, #1d2029 0%, #0c0d10 60%, #07080a 100%);
@@ -198,6 +198,7 @@
       transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
     }
 
+    /* Tela de Boas-Vindas + Criação Obrigatória de Perfil */
     .welcome-screen {
       position: fixed;
       inset: 0;
@@ -208,8 +209,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem;
-      text-align: center;
+      padding: 1.5rem 1.25rem;
+      overflow-y: auto;
       transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
@@ -223,30 +224,32 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.35rem;
-      max-width: 440px;
+      gap: 1.15rem;
+      max-width: 480px;
       width: 100%;
+      margin: auto;
+      text-align: center;
     }
 
     .welcome-greeting {
       font-family: var(--font-display);
-      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      font-size: clamp(1.55rem, 4vw, 2.05rem);
       font-weight: 700;
       color: var(--accent-light);
       line-height: 1.2;
     }
 
     .welcome-sub {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: -0.7rem;
+      margin-top: -0.65rem;
     }
 
     .welcome-logo-box {
       display: inline-flex;
       align-items: center;
-      gap: 1.1rem;
-      padding: 1.1rem 2rem;
+      gap: 0.95rem;
+      padding: 0.85rem 1.65rem;
       border-radius: 70px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -254,8 +257,8 @@
     }
 
     .welcome-logo-icon {
-      width: 52px;
-      height: 52px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
     }
 
@@ -266,15 +269,15 @@
 
     .welcome-logo-text strong {
       display: block;
-      font-size: clamp(1.5rem, 4vw, 1.95rem);
+      font-size: clamp(1.3rem, 3.6vw, 1.65rem);
       font-weight: 700;
       color: var(--accent-light);
     }
 
     .welcome-logo-text span {
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.24em;
       color: var(--text-muted);
     }
 
@@ -282,12 +285,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.1rem;
+      gap: 0.42rem;
     }
 
     .welcome-theme-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--text-muted);
@@ -296,8 +298,8 @@
     .theme-cycle-bar {
       display: inline-flex;
       align-items: center;
-      gap: 0.8rem;
-      padding: 0.55rem 1rem;
+      gap: 0.75rem;
+      padding: 0.48rem 0.9rem;
       border-radius: 999px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -305,19 +307,18 @@
     }
 
     .theme-arrow-btn {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--card-border);
       background: var(--input-bg);
       color: var(--accent-light);
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
     .theme-arrow-btn:hover {
@@ -329,36 +330,111 @@
     .theme-current-label {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      min-width: 145px;
+      gap: 0.5rem;
+      min-width: 135px;
       justify-content: center;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--accent-light);
     }
 
     .theme-dot {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       display: inline-block;
       flex-shrink: 0;
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
+    .setup-profile-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 1.35rem 1.25rem;
+      box-shadow: var(--shadow-card);
+      text-align: left;
+    }
+
+    .setup-profile-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--accent-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .setup-profile-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .avatar-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .avatar-preview {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-upload-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .btn-mini-file {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.8rem;
+      border-radius: 50px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: fit-content;
+    }
+
     .btn-iniciar {
+      width: 100%;
       background: var(--accent);
       color: var(--accent-text);
       border: none;
-      padding: 0.98rem 3rem;
+      padding: 0.9rem 2rem;
       border-radius: 50px;
       font-family: var(--font-body);
       font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
-      margin-top: 0.25rem;
+      margin-top: 0.55rem;
     }
 
     .btn-iniciar:hover {
@@ -607,6 +683,51 @@
       box-shadow: var(--shadow-card);
     }
 
+    .profile-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: 16px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-card-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 700;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-card-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-card-info h2 {
+      font-size: 1.2rem;
+      color: var(--accent-light);
+    }
+
+    .profile-card-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
     .edit-mode-bar {
       display: none;
       justify-content: space-between;
@@ -664,7 +785,7 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
 
     .age-hint {
@@ -719,10 +840,10 @@
       background: var(--input-bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
-      padding: 0.82rem 1rem;
+      padding: 0.78rem 0.95rem;
       color: var(--text-main);
       font-family: var(--font-body);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       outline: none;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
@@ -743,7 +864,7 @@
     }
 
     textarea {
-      min-height: 88px;
+      min-height: 84px;
       resize: vertical;
     }
 
@@ -754,7 +875,7 @@
     }
 
     .error-msg {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--danger);
       display: none;
     }
@@ -902,6 +1023,26 @@
       border: 1px solid var(--success);
       color: var(--success);
       font-weight: 600;
+    }
+
+    .creator-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      font-size: 0.78rem;
+      color: var(--text-main);
+    }
+
+    .creator-chip img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
     }
 
     .record-meta {
@@ -1258,7 +1399,7 @@
 </head>
 <body>
 
-  <!-- Tela de Boas-Vindas -->
+  <!-- Tela de Boas-Vindas + Criação Obrigatória de Meu Perfil -->
   <div class="welcome-screen" id="welcomeScreen">
     <div class="welcome-center">
       <h2 class="welcome-greeting" id="welcomeGreeting">Bem-vindo</h2>
@@ -1282,13 +1423,61 @@
           <button type="button" class="theme-arrow-btn" id="prevThemeBtn" aria-label="Tema anterior">←</button>
           <div class="theme-current-label">
             <span class="theme-dot" id="themeCycleDot"></span>
-            <span id="themeCycleName">Verde escuro</span>
+            <span id="themeCycleName">Claro</span>
           </div>
           <button type="button" class="theme-arrow-btn" id="nextThemeBtn" aria-label="Próximo tema">→</button>
         </div>
       </div>
 
-      <button type="button" class="btn-iniciar" id="btnIniciarPortal">Iniciar</button>
+      <form class="setup-profile-card" id="setupProfileForm" novalidate>
+        <div class="setup-profile-title">Crie seu Perfil para Entrar</div>
+        <p class="setup-profile-desc">Obrigatório antes de acessar o site. Seu perfil será vinculado aos registros enviados.</p>
+
+        <div class="avatar-upload-row">
+          <div class="avatar-preview" id="setupAvatarPreview">?</div>
+          <div class="avatar-upload-actions">
+            <label for="setupPhotoInput" class="btn-mini-file">Escolher foto de perfil</label>
+            <input type="file" id="setupPhotoInput" accept="image/*" style="display: none;" />
+            <span class="badge-opt">Foto opcional (ou usa suas iniciais)</span>
+          </div>
+        </div>
+
+        <div class="form-grid" style="gap: 0.85rem; margin-bottom: 0.4rem;">
+          <div class="field full-width" id="field-setup-nome">
+            <label for="setupNome">
+              Seu Nome
+              <span class="badge-req">* Obrigatório</span>
+            </label>
+            <input type="text" id="setupNome" placeholder="Ex.: Maria Clara" required />
+            <span class="error-msg">Digite seu nome para continuar.</span>
+          </div>
+
+          <div class="field" id="field-setup-cargo">
+            <label for="setupCargo">
+              Perfil / Atuação
+              <span class="badge-req">* Obrigatório</span>
+            </label>
+            <select id="setupCargo" required>
+              <option value="">Selecione...</option>
+              <option value="Estudante">Estudante</option>
+              <option value="Tecnologia">Tecnologia</option>
+              <option value="Professor">Professor</option>
+              <option value="Visitante">Visitante</option>
+            </select>
+            <span class="error-msg">Escolha seu perfil.</span>
+          </div>
+
+          <div class="field">
+            <label for="setupBio">
+              Bio / Observação
+              <span class="badge-opt">Opcional</span>
+            </label>
+            <input type="text" id="setupBio" placeholder="Ex.: Front-end, 2º ano..." />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-iniciar" id="btnIniciarPortal">Salvar Perfil e Iniciar</button>
+      </form>
     </div>
   </div>
 
@@ -1297,6 +1486,7 @@
     <div class="top-bar">
       <nav class="nav-pills" aria-label="Navegação do site">
         <button type="button" class="nav-btn active" data-page="home">Início</button>
+        <button type="button" class="nav-btn" data-page="profile">Meu Perfil</button>
         <button type="button" class="nav-btn" data-page="form">Formulário</button>
         <button type="button" class="nav-btn" data-page="contacts">Contatos</button>
         <button type="button" class="nav-btn" data-page="dev">Desenvolvedor</button>
@@ -1342,7 +1532,80 @@
       </div>
     </section>
 
-    <!-- 2. Página Formulário -->
+    <!-- 2. Página Meu Perfil -->
+    <section class="page-section" id="page-profile">
+      <div class="page-header">
+        <span class="eyebrow">Usuário Atual</span>
+        <h1>Meu Perfil</h1>
+        <p>Gerencie sua foto de perfil, atuação e informações exibidas nos registros.</p>
+      </div>
+
+      <div class="form-card">
+        <div class="profile-card-header">
+          <div class="profile-card-avatar" id="pageProfileAvatar">?</div>
+          <div class="profile-card-info">
+            <h2 id="pageProfileName">Usuário</h2>
+            <p id="pageProfileRole">Perfil</p>
+            <p id="pageProfileBio"></p>
+          </div>
+        </div>
+
+        <form id="editProfileForm" novalidate>
+          <div class="section-label">
+            Editar Meu Perfil
+            <span>Atualização imediata</span>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 1.2rem;">
+            <div class="field full-width">
+              <label for="editPhotoInput">
+                Alterar Foto de Perfil
+                <span class="badge-opt">Opcional</span>
+              </label>
+              <input type="file" id="editPhotoInput" accept="image/*" />
+            </div>
+
+            <div class="field" id="field-edit-nome">
+              <label for="editProfileNome">
+                Nome
+                <span class="badge-req">* Obrigatório</span>
+              </label>
+              <input type="text" id="editProfileNome" required />
+              <span class="error-msg">Informe seu nome.</span>
+            </div>
+
+            <div class="field" id="field-edit-cargo">
+              <label for="editProfileCargo">
+                Perfil / Atuação
+                <span class="badge-req">* Obrigatório</span>
+              </label>
+              <select id="editProfileCargo" required>
+                <option value="Estudante">Estudante</option>
+                <option value="Tecnologia">Tecnologia</option>
+                <option value="Professor">Professor</option>
+                <option value="Visitante">Visitante</option>
+              </select>
+            </div>
+
+            <div class="field full-width">
+              <label for="editProfileBio">
+                Bio / Observação
+                <span class="badge-opt">Opcional</span>
+              </label>
+              <input type="text" id="editProfileBio" placeholder="Ex.: Desenvolvedor, 3º ano..." />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-submit">Salvar Meu Perfil</button>
+          </div>
+
+          <div class="success-banner" id="profileSavedBanner"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Página Formulário -->
     <section class="page-section" id="page-form">
       <div class="page-header">
         <span class="eyebrow">Cadastro</span>
@@ -1495,7 +1758,7 @@
       </div>
     </section>
 
-    <!-- 3. Página Contatos -->
+    <!-- 4. Página Contatos -->
     <section class="page-section" id="page-contacts">
       <div class="page-header">
         <span class="eyebrow">Atendimento</span>
@@ -1541,7 +1804,7 @@
       </div>
     </section>
 
-    <!-- 4. Página Desenvolvedor -->
+    <!-- 5. Página Desenvolvedor -->
     <section class="page-section" id="page-dev">
       <div class="page-header">
         <span class="eyebrow">Área Restrita</span>
@@ -1599,7 +1862,7 @@
           </div>
 
           <div class="dev-filters-bar">
-            <input type="search" id="devSearchInput" placeholder="Buscar por nome, e-mail, cidade, tema ou curso..." />
+            <input type="search" id="devSearchInput" placeholder="Buscar por nome, e-mail, autor, tema ou curso..." />
             <div class="filter-pills" id="devFilterPills">
               <button type="button" class="filter-pill active" data-filter="Todos">Todos</button>
               <button type="button" class="filter-pill" data-filter="Cadastrado">Cadastrados</button>
@@ -1654,19 +1917,20 @@
 
   <script>
     const FIREBASE_DB_URL = 'https://intellisense-portal-default-rtdb.firebaseio.com';
-    const THEME_KEY = 'portal_tema_v17';
+    const THEME_KEY = 'portal_tema_v18';
+    const USER_PROFILE_KEY = 'portal_meu_perfil_v18';
     const DEV_PASS = '123';
     const DELETE_HISTORY_PASS = '321';
     const EMPRESA_FONE = '(86) 4002-8922';
 
     const THEMES = [
+      { id: 'light', name: 'Claro', dot: '#f5f2eb' },
       { id: 'dark-green', name: 'Verde escuro', dot: '#22543d' },
       { id: 'blue', name: 'Azul', dot: '#5cb3ff' },
       { id: 'red', name: 'Vermelho', dot: '#ff5c72' },
       { id: 'yellow', name: 'Amarelo', dot: '#facc15' },
       { id: 'pink', name: 'Rosa', dot: '#ff9ec4' },
       { id: 'purple', name: 'Roxo', dot: '#9d4edd' },
-      { id: 'light', name: 'Claro', dot: '#f5f2eb' },
       { id: 'dark', name: 'Escuro', dot: '#1d2029' }
     ];
 
@@ -1678,15 +1942,185 @@
     let termoBuscaAtual = '';
     let ultimaLeituraNuvem = 0;
 
+    let meuPerfil = null;
+    let fotoSetupTemp = '';
+    let fotoEditTemp = '';
+
     function normalizarLista(dados) {
       if (Array.isArray(dados)) return dados.filter(Boolean);
       if (dados && typeof dados === 'object') return Object.values(dados).filter(Boolean);
       return [];
     }
 
-    document.getElementById('btnIniciarPortal').addEventListener('click', () => {
+    function obterIniciais(nome) {
+      const limpo = (nome || '').trim();
+      if (!limpo) return '?';
+      const partes = limpo.split(/\s+/);
+      if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+      return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+    }
+
+    function renderizarAvatarElemento(container, foto, nome) {
+      if (foto) {
+        container.innerHTML = `<img src="${foto}" alt="Foto de ${escapeHtml(nome || 'Usuário')}" />`;
+      } else {
+        container.textContent = obterIniciais(nome);
+      }
+    }
+
+    function processarImagemArquivo(file, callback) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSide = 140;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSide) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else if (h >= w && h > maxSide) {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.8));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function atualizarVisaoMeuPerfil() {
+      if (!meuPerfil) return;
+      renderizarAvatarElemento(document.getElementById('pageProfileAvatar'), meuPerfil.foto, meuPerfil.nome);
+      document.getElementById('pageProfileName').textContent = meuPerfil.nome;
+      document.getElementById('pageProfileRole').textContent = meuPerfil.cargo;
+      document.getElementById('pageProfileBio').textContent = meuPerfil.bio ? `"${meuPerfil.bio}"` : '';
+
+      document.getElementById('editProfileNome').value = meuPerfil.nome || '';
+      document.getElementById('editProfileCargo').value = meuPerfil.cargo || 'Estudante';
+      document.getElementById('editProfileBio').value = meuPerfil.bio || '';
+      fotoEditTemp = meuPerfil.foto || '';
+    }
+
+    function salvarPerfilLocal(perfilObj) {
+      meuPerfil = perfilObj;
+      try {
+        localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(perfilObj));
+      } catch (_) {}
+      atualizarVisaoMeuPerfil();
+    }
+
+    const setupPhotoInput = document.getElementById('setupPhotoInput');
+    const setupAvatarPreview = document.getElementById('setupAvatarPreview');
+    const setupNomeInput = document.getElementById('setupNome');
+
+    setupNomeInput.addEventListener('input', () => {
+      if (!fotoSetupTemp) {
+        setupAvatarPreview.textContent = obterIniciais(setupNomeInput.value);
+      }
+    });
+
+    setupPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      processarImagemArquivo(file, (dataUrl) => {
+        fotoSetupTemp = dataUrl;
+        renderizarAvatarElemento(setupAvatarPreview, fotoSetupTemp, setupNomeInput.value);
+      });
+    });
+
+    document.getElementById('setupProfileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = setupNomeInput.value.trim();
+      const cargo = document.getElementById('setupCargo').value;
+      const bio = document.getElementById('setupBio').value.trim();
+
+      const fNome = document.getElementById('field-setup-nome');
+      const fCargo = document.getElementById('field-setup-cargo');
+
+      let ok = true;
+      if (nome.length < 2) {
+        fNome.classList.add('error');
+        ok = false;
+      } else {
+        fNome.classList.remove('error');
+      }
+
+      if (!cargo) {
+        fCargo.classList.add('error');
+        ok = false;
+      } else {
+        fCargo.classList.remove('error');
+      }
+
+      if (!ok) return;
+
+      salvarPerfilLocal({
+        nome,
+        cargo,
+        bio,
+        foto: fotoSetupTemp || ''
+      });
+
       document.getElementById('welcomeScreen').classList.add('hidden');
     });
+
+    document.getElementById('editPhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      processarImagemArquivo(file, (dataUrl) => {
+        fotoEditTemp = dataUrl;
+        renderizarAvatarElemento(
+          document.getElementById('pageProfileAvatar'),
+          fotoEditTemp,
+          document.getElementById('editProfileNome').value
+        );
+      });
+    });
+
+    document.getElementById('editProfileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('editProfileNome').value.trim();
+      const cargo = document.getElementById('editProfileCargo').value;
+      const bio = document.getElementById('editProfileBio').value.trim();
+      const fNome = document.getElementById('field-edit-nome');
+
+      if (nome.length < 2) {
+        fNome.classList.add('error');
+        return;
+      }
+      fNome.classList.remove('error');
+
+      salvarPerfilLocal({
+        nome,
+        cargo,
+        bio,
+        foto: fotoEditTemp || ''
+      });
+
+      const banner = document.getElementById('profileSavedBanner');
+      banner.innerHTML = '✦ <strong>Meu perfil atualizado!</strong> Novos registros usarão este perfil.';
+      banner.style.display = 'block';
+      setTimeout(() => {
+        banner.style.display = 'none';
+      }, 3500);
+    });
+
+    try {
+      const salvoPerfil = localStorage.getItem(USER_PROFILE_KEY);
+      if (salvoPerfil) {
+        meuPerfil = JSON.parse(salvoPerfil);
+        if (meuPerfil && meuPerfil.nome && meuPerfil.cargo) {
+          atualizarVisaoMeuPerfil();
+          document.getElementById('welcomeScreen').classList.add('hidden');
+        }
+      }
+    } catch (_) {}
 
     async function carregarDadosNuvem(forcar = false) {
       const agora = Date.now();
@@ -1786,6 +2220,9 @@
       const target = document.getElementById(`page-${pageName}`);
       if (target) target.classList.add('active');
 
+      if (pageName === 'profile') {
+        atualizarVisaoMeuPerfil();
+      }
       if (pageName === 'form' || pageName === 'dev') {
         await carregarDadosNuvem();
       }
@@ -2114,6 +2551,7 @@
         historicoRegistros.unshift({
           ...removido,
           temaUsado: removido.temaUsado || temaAtual,
+          criadoPor: meuPerfil || removido.criadoPor || null,
           acao: 'Removido',
           registradoEm: new Date().toLocaleString('pt-BR')
         });
@@ -2165,6 +2603,20 @@
       const div = document.createElement('div');
       div.textContent = text || '';
       return div.innerHTML;
+    }
+
+    function montarChipCriadorHtml(criador) {
+      if (!criador || !criador.nome) return '';
+      const avatarHtml = criador.foto
+        ? `<img src="${criador.foto}" alt="${escapeHtml(criador.nome)}" />`
+        : `<strong>${escapeHtml(obterIniciais(criador.nome))}</strong>`;
+      const cargoTexto = criador.cargo ? ` (${escapeHtml(criador.cargo)})` : '';
+      return `
+        <div class="creator-chip">
+          ${avatarHtml}
+          <span>Criado por: <strong>${escapeHtml(criador.nome)}</strong>${cargoTexto}</span>
+        </div>
+      `;
     }
 
     function renderizarCadastros() {
@@ -2243,6 +2695,8 @@
           item.email,
           item.perfil,
           item.temaUsado,
+          item.criadoPor?.nome,
+          item.criadoPor?.cargo,
           item.curso,
           item.stack,
           item.disciplina,
@@ -2290,6 +2744,7 @@
             ${item.registradoEm ? `<br><small>Data/Hora: ${escapeHtml(item.registradoEm)}</small>` : ''}
           </div>
           ${item.observacoes ? `<div class="record-bio">"${escapeHtml(item.observacoes)}"</div>` : ''}
+          ${montarChipCriadorHtml(item.criadoPor)}
         `;
 
         const actions = document.createElement('div');
@@ -2348,6 +2803,8 @@
         'Telefone',
         'Cidade/Estado',
         'Tema ao Salvar',
+        'Criado Por',
+        'Perfil do Criador',
         'Observacoes',
         'Data/Hora Registro'
       ];
@@ -2367,6 +2824,8 @@
           item.telefone || '',
           item.cidade || '',
           item.temaUsado || '',
+          item.criadoPor?.nome || '',
+          item.criadoPor?.cargo || '',
           (item.observacoes || '').replace(/\r?\n/g, ' '),
           item.registradoEm || ''
         ].map(valor => `"${String(valor).replace(/"/g, '""')}"`).join(';');
@@ -2397,6 +2856,11 @@
 
       const perfil = perfilSelect.value;
       const temaUsado = obterTemaAtivoAtual().name;
+      const criadorSnapshot = meuPerfil ? {
+        nome: meuPerfil.nome,
+        cargo: meuPerfil.cargo,
+        foto: meuPerfil.foto || ''
+      } : null;
 
       const dados = {
         nome: document.getElementById('nome').value.trim(),
@@ -2410,7 +2874,8 @@
         telefone: document.getElementById('telefone').value.trim(),
         cidade: document.getElementById('cidade').value.trim(),
         observacoes: document.getElementById('observacoes').value.trim(),
-        temaUsado
+        temaUsado,
+        criadoPor: criadorSnapshot
       };
 
       const agora = new Date().toLocaleString('pt-BR');
