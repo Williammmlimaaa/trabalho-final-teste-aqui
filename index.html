@@ -30,7 +30,7 @@
       --hero-overlay: linear-gradient(135deg, rgba(8, 17, 13, 0.88) 0%, rgba(14, 30, 23, 0.72) 55%, rgba(7, 13, 10, 0.85) 100%);
       --clock-bg: rgba(9, 19, 14, 0.72);
       --glitter-opacity: 0;
-      --vines-opacity: 0;
+      --crimson-opacity: 0;
       --gothic-opacity: 0;
       --techgrid-opacity: 1;
       --blue-opacity: 0;
@@ -38,25 +38,25 @@
       --noir-opacity: 0;
     }
 
-    [data-theme="vines-green"] {
-      --bg-base: #122118;
-      --bg-gradient: radial-gradient(circle at 80% 15%, #223d2d 0%, #122118 62%, #0b1610 100%);
-      --card-bg: rgba(25, 45, 34, 0.76);
-      --card-border: rgba(152, 201, 163, 0.34);
-      --input-bg: rgba(9, 19, 13, 0.44);
-      --accent: #98c9a3;
-      --accent-light: #dcf4e2;
-      --accent-text: #0d1b13;
-      --text-main: #f1f8f3;
-      --text-muted: #a3bfa9;
-      --danger: #f28b82;
-      --success: #81c995;
-      --select-bg: #16281e;
-      --shadow-card: 0 24px 50px rgba(5, 14, 9, 0.5);
-      --hero-overlay: linear-gradient(135deg, rgba(13, 27, 19, 0.88) 0%, rgba(25, 48, 35, 0.70) 55%, rgba(10, 21, 15, 0.86) 100%);
-      --clock-bg: rgba(12, 25, 18, 0.75);
+    [data-theme="crimson-gold"] {
+      --bg-base: #1b0509;
+      --bg-gradient: radial-gradient(circle at 80% 15%, #4a0c16 0%, #1b0509 62%, #0d0204 100%);
+      --card-bg: rgba(58, 10, 18, 0.78);
+      --card-border: rgba(255, 210, 63, 0.36);
+      --input-bg: rgba(18, 2, 5, 0.48);
+      --accent: #ffd23f;
+      --accent-light: #ffe680;
+      --accent-text: #1c0508;
+      --text-main: #fff7e6;
+      --text-muted: #e0b589;
+      --danger: #ff7b7b;
+      --success: #7fd1ae;
+      --select-bg: #26070c;
+      --shadow-card: 0 24px 50px rgba(10, 1, 3, 0.58);
+      --hero-overlay: linear-gradient(135deg, rgba(24, 4, 8, 0.90) 0%, rgba(64, 12, 20, 0.72) 55%, rgba(14, 2, 5, 0.88) 100%);
+      --clock-bg: rgba(26, 5, 9, 0.80);
       --glitter-opacity: 0;
-      --vines-opacity: 1;
+      --crimson-opacity: 1;
       --gothic-opacity: 0;
       --techgrid-opacity: 0;
       --blue-opacity: 0;
@@ -82,7 +82,7 @@
       --hero-overlay: linear-gradient(135deg, rgba(7, 16, 34, 0.90) 0%, rgba(16, 38, 76, 0.74) 55%, rgba(5, 11, 24, 0.88) 100%);
       --clock-bg: rgba(8, 19, 40, 0.82);
       --glitter-opacity: 0.55;
-      --vines-opacity: 0;
+      --crimson-opacity: 0;
       --gothic-opacity: 0;
       --techgrid-opacity: 0;
       --blue-opacity: 1;
@@ -108,7 +108,7 @@
       --hero-overlay: linear-gradient(135deg, rgba(255, 240, 246, 0.90) 0%, rgba(255, 224, 236, 0.78) 55%, rgba(252, 224, 236, 0.88) 100%);
       --clock-bg: rgba(255, 244, 249, 0.85);
       --glitter-opacity: 1;
-      --vines-opacity: 0;
+      --crimson-opacity: 0;
       --gothic-opacity: 0;
       --techgrid-opacity: 0;
       --blue-opacity: 0;
@@ -134,7 +134,7 @@
       --hero-overlay: linear-gradient(135deg, rgba(16, 7, 30, 0.90) 0%, rgba(44, 20, 72, 0.74) 55%, rgba(11, 5, 20, 0.88) 100%);
       --clock-bg: rgba(22, 10, 38, 0.82);
       --glitter-opacity: 0.75;
-      --vines-opacity: 0;
+      --crimson-opacity: 0;
       --gothic-opacity: 1;
       --techgrid-opacity: 0;
       --blue-opacity: 0;
@@ -160,7 +160,7 @@
       --hero-overlay: linear-gradient(135deg, rgba(250, 248, 244, 0.92) 0%, rgba(244, 240, 232, 0.78) 55%, rgba(238, 232, 221, 0.90) 100%);
       --clock-bg: rgba(255, 255, 255, 0.85);
       --glitter-opacity: 0;
-      --vines-opacity: 0;
+      --crimson-opacity: 0;
       --gothic-opacity: 0;
       --techgrid-opacity: 0;
       --blue-opacity: 0;
@@ -186,7 +186,7 @@
       --hero-overlay: linear-gradient(135deg, rgba(10, 11, 14, 0.88) 0%, rgba(20, 23, 30, 0.72) 55%, rgba(9, 10, 13, 0.88) 100%);
       --clock-bg: rgba(14, 16, 21, 0.78);
       --glitter-opacity: 0;
-      --vines-opacity: 0;
+      --crimson-opacity: 0;
       --gothic-opacity: 0;
       --techgrid-opacity: 0;
       --blue-opacity: 0;
@@ -217,7 +217,7 @@
       align-items: center;
       position: relative;
       overflow-x: hidden;
-      transition: background 0.35s ease, color 0.3s ease;
+      transition: background-color 0.3s ease, color 0.25s ease;
     }
 
     /* =========================================
@@ -228,8 +228,9 @@
       width: 245px;
       height: 245px;
       pointer-events: none;
-      transition: opacity 0.45s ease;
-      z-index: 0;
+      transition: opacity 0.35s ease;
+      z-index: 4;
+      will-change: opacity;
     }
 
     .ornament-top-left {
@@ -243,19 +244,40 @@
       transform: rotate(180deg);
     }
 
-    .vine-ornament { opacity: var(--vines-opacity); }
-    .gothic-ornament { opacity: var(--gothic-opacity); filter: drop-shadow(0 0 12px rgba(184, 124, 255, 0.35)); }
-    .techgrid-ornament { opacity: var(--techgrid-opacity); }
-    .blue-ornament { opacity: var(--blue-opacity); filter: drop-shadow(0 0 12px rgba(92, 179, 255, 0.35)); }
-    .solar-ornament { opacity: var(--solar-opacity); }
-    .noir-ornament { opacity: var(--noir-opacity); }
+    /* Adereços imperiais/geométricos em vermelho e ouro amarelo */
+    .crimson-ornament {
+      opacity: var(--crimson-opacity);
+      filter: drop-shadow(0 6px 16px rgba(255, 190, 11, 0.25));
+    }
+
+    .gothic-ornament {
+      opacity: var(--gothic-opacity);
+      filter: drop-shadow(0 0 12px rgba(184, 124, 255, 0.35));
+    }
+
+    .techgrid-ornament {
+      opacity: var(--techgrid-opacity);
+    }
+
+    .blue-ornament {
+      opacity: var(--blue-opacity);
+      filter: drop-shadow(0 0 12px rgba(92, 179, 255, 0.35));
+    }
+
+    .solar-ornament {
+      opacity: var(--solar-opacity);
+    }
+
+    .noir-ornament {
+      opacity: var(--noir-opacity);
+    }
 
     .glitter-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       opacity: var(--glitter-opacity);
-      transition: opacity 0.45s ease;
+      transition: opacity 0.35s ease;
       z-index: 0;
       background-image:
         radial-gradient(2px 2px at 12% 18%, #ffffff 90%, transparent),
@@ -268,7 +290,6 @@
         radial-gradient(3px 3px at 78% 72%, #ffb3d1 90%, transparent),
         radial-gradient(2px 2px at 91% 55%, #ffffff 90%, transparent);
       background-size: 380px 380px;
-      animation: shimmer 4s ease-in-out infinite alternate;
     }
 
     [data-theme="purple"] .glitter-layer {
@@ -296,11 +317,6 @@
         radial-gradient(3px 3px at 80% 70%, #a3d5ff 90%, transparent);
     }
 
-    @keyframes shimmer {
-      0% { filter: brightness(0.95); transform: scale(1); }
-      100% { filter: brightness(1.25); transform: scale(1.01); }
-    }
-
     /* =========================================
        1. TELA DE BOAS-VINDAS (LOGO + TEMAS + BOTÃO INICIAR)
        ========================================= */
@@ -316,14 +332,14 @@
       justify-content: center;
       padding: 2rem;
       overflow: hidden;
-      transition: opacity 0.45s ease, visibility 0.45s ease, transform 0.45s ease, background 0.35s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease;
     }
 
     .welcome-screen.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: scale(1.03);
+      transform: scale(1.02);
     }
 
     .welcome-grid-bg {
@@ -367,7 +383,7 @@
       flex-direction: column;
       align-items: center;
       gap: 1.65rem;
-      animation: fadeIn 0.65s ease;
+      animation: fadeIn 0.45s ease;
     }
 
     .welcome-logo-box {
@@ -378,8 +394,8 @@
       border-radius: 70px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       box-shadow: var(--shadow-card), 0 0 40px rgba(0, 0, 0, 0.25);
     }
 
@@ -387,12 +403,6 @@
       width: 54px;
       height: 54px;
       flex-shrink: 0;
-      animation: pulseOrb 3.5s ease-in-out infinite;
-    }
-
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
     }
 
     .welcome-logo-text {
@@ -436,11 +446,11 @@
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
-      transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-iniciar:hover {
-      transform: translateY(-3px) scale(1.02);
+      transform: translateY(-2px);
       filter: brightness(1.08);
       box-shadow: 0 18px 38px rgba(0, 0, 0, 0.4);
     }
@@ -466,8 +476,8 @@
       gap: 0.8rem;
       margin-bottom: 1.8rem;
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--card-border);
       padding: 0.65rem 0.9rem;
       border-radius: 50px;
@@ -490,7 +500,7 @@
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .nav-btn:hover {
@@ -545,7 +555,7 @@
       flex-direction: column;
       gap: 0.25rem;
       z-index: 200;
-      animation: menuPop 0.18s ease;
+      animation: menuPop 0.16s ease;
     }
 
     @keyframes menuPop {
@@ -571,7 +581,7 @@
       align-items: center;
       justify-content: space-between;
       text-align: left;
-      transition: background 0.18s ease;
+      transition: background-color 0.15s ease;
     }
 
     .theme-option:hover {
@@ -617,7 +627,7 @@
       position: relative;
       z-index: 1;
       display: none;
-      animation: fadeIn 0.3s ease;
+      animation: fadeIn 0.22s ease;
     }
 
     .page-section.active {
@@ -625,7 +635,7 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -655,12 +665,6 @@
       object-fit: cover;
       object-position: center;
       z-index: 0;
-      transform: scale(1.02);
-      transition: transform 6s ease;
-    }
-
-    .home-hero:hover .hero-bg-image {
-      transform: scale(1.06);
     }
 
     .hero-shade {
@@ -671,7 +675,6 @@
       -webkit-backdrop-filter: blur(2px);
       box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45);
       z-index: 1;
-      transition: background 0.4s ease;
     }
 
     .hero-content {
@@ -689,8 +692,8 @@
       bottom: 1.15rem;
       z-index: 3;
       background: var(--clock-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 0.45rem 0.85rem;
@@ -720,7 +723,7 @@
       border-radius: 60px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--card-border);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
       margin-bottom: 1.5rem;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     }
@@ -823,7 +826,7 @@
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .btn-secondary:hover {
@@ -839,8 +842,8 @@
     /* Cartão Principal */
     .form-card {
       background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 2.2rem 2rem;
@@ -914,7 +917,7 @@
       border-left: 3px solid var(--accent);
       padding: 1rem 1.1rem;
       border-radius: 0 12px 12px 0;
-      animation: slideDown 0.25s ease;
+      animation: slideDown 0.2s ease;
     }
 
     .conditional-box.visible {
@@ -924,7 +927,7 @@
     }
 
     @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-6px); }
+      from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -1058,6 +1061,7 @@
       font-family: var(--font-body);
       font-size: 0.9rem;
       cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-clear:hover {
@@ -1074,6 +1078,17 @@
       border: 1px solid var(--success);
       color: var(--success);
       font-size: 0.92rem;
+    }
+
+    .feedback-banner {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      background: rgba(232, 124, 124, 0.14);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.86rem;
     }
 
     /* Lista de Cadastros Ativos */
@@ -1101,7 +1116,7 @@
 
     .record-item {
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 1.2rem 1.4rem;
@@ -1130,329 +1145,81 @@
       font-weight: 600;
     }
 
-    .status-deleted {
-      font-size: 0.7rem;
-      padding: 0.16rem 0.55rem;
-      border-radius: 50px;
-      background: rgba(232, 124, 124, 0.18);
-      border: 1px solid var(--danger);
-      color: var(--danger);
-      font-weight: 600;
-    }
-
-    .status-active {
-      font-size: 0.7rem;
-      padding: 0.16rem 0.55rem;
-      border-radius: 50px;
-      background: rgba(127, 209, 174, 0.15);
-      border: 1px solid var(--success);
-      color: var(--success);
-      font-weight: 600;
-    }
-
-    .record-meta {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .record-bio {
-      margin-top: 0.45rem;
-      font-size: 0.85rem;
-      opacity: 0.88;
-      font-style: italic;
-    }
-
-    .record-actions {
-      display: flex;
-      gap: 0.35rem;
-    }
-
-    .btn-icon {
-      background: transparent;
-      border: 1px solid var(--card-border);
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.84rem;
-      padding: 0.36rem 0.62rem;
-      border-radius: 8px;
-    }
-
-    .btn-icon.edit:hover {
-      color: var(--accent-light);
-      border-color: var(--accent);
-    }
-
-    .btn-icon.remove:hover {
-      color: var(--danger);
-      border-color: var(--danger);
-    }
-
-    /* Página Contatos */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 1.2rem;
-    }
-
-    .contact-box {
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 1.2rem;
-    }
-
-    .contact-box span {
-      display: block;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 0.35rem;
-    }
-
-    .contact-box strong {
-      font-size: 1rem;
-      color: var(--accent-light);
-      word-break: break-word;
-    }
-
-    /* Área do Desenvolvedor: Resumo, Busca, Filtros e Exportação */
-    .dev-login {
-      max-width: 420px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .dev-login p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .dev-panel {
-      display: none;
-    }
-
-    .dev-topbar {
-      display: flex;
-      justify-content: space-between;
+    /* Seletor compacto de temas em ciclo com seta */
+    .theme-cycle-bar {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .dev-topbar-actions {
-      display: flex;
       gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-export {
-      background: var(--accent);
-      color: var(--accent-text);
-      border: none;
-      padding: 0.52rem 1.05rem;
-      border-radius: 50px;
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-export:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .stat-card {
       background: var(--input-bg);
       border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 0.9rem 0.95rem;
-      text-align: center;
-    }
-
-    .stat-card strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 1.85rem;
-      line-height: 1.05;
-      color: var(--accent-light);
-    }
-
-    .stat-card span {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-
-    .dev-filters-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .filter-pill {
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-muted);
-      padding: 0.36rem 0.85rem;
-      border-radius: 50px;
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-pill:hover {
       color: var(--text-main);
-      border-color: var(--accent);
+      padding: 0.42rem 0.65rem 0.42rem 0.95rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
     }
 
-    .filter-pill.active {
+    .theme-current-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 132px;
+      justify-content: flex-start;
+    }
+
+    .theme-arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent-light);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .theme-arrow-btn:hover {
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
-      font-weight: 600;
+      transform: translateX(1px);
     }
 
-    @media (max-width: 620px) {
-      .top-bar { border-radius: 22px; justify-content: center; }
-      .form-grid { grid-template-columns: 1fr; }
-      .form-card, .home-hero { padding: 2.2rem 1.25rem 4rem; }
-      .corner-ornament { width: 155px; height: 155px; }
-      .welcome-tech-corner { width: 170px; height: 170px; }
-      .hero-clock { right: 0.85rem; bottom: 0.85rem; font-size: 0.76rem; }
+    .theme-arrow-btn.prev:hover {
+      transform: translateX(-1px);
     }
-  </style>
-</head>
-<body>
 
-  <!-- =========================================
-       TELA DE BOAS-VINDAS (LOGO + TEMAS + BOTÃO INICIAR)
-       ========================================= -->
-  <div class="welcome-screen" id="welcomeScreen">
-    <div class="welcome-grid-bg"></div>
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
 
-    <!-- Adereço tecnológico superior esquerdo -->
-    <svg class="welcome-tech-corner welcome-tech-tl" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M16 210 V 58 L 58 16 H 210" stroke="var(--accent)" stroke-width="1.8" opacity="0.65"/>
-      <path d="M32 165 V 72 L 72 32 H 165" stroke="var(--accent-light)" stroke-width="1" stroke-dasharray="5 5" opacity="0.45"/>
-      <path d="M98 16 L 126 44 H 192" stroke="var(--accent)" stroke-width="1.3" opacity="0.55"/>
-      <path d="M16 98 L 44 126 V 192" stroke="var(--accent)" stroke-width="1.3" opacity="0.55"/>
-      <rect x="52" y="52" width="16" height="16" rx="3" transform="rotate(45 60 60)" stroke="var(--accent-light)" stroke-width="1.5" opacity="0.85"/>
-      <circle cx="192" cy="44" r="3.5" fill="var(--accent)"/>
-      <circle cx="44" cy="192" r="3.5" fill="var(--accent)"/>
-      <circle cx="210" cy="16" r="3" fill="var(--accent-light)"/>
-      <circle cx="16" cy="210" r="3" fill="var(--accent-light)"/>
-    </svg>
-
-    <!-- Adereço tecnológico inferior direito -->
-    <svg class="welcome-tech-corner welcome-tech-br" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M16 210 V 58 L 58 16 H 210" stroke="var(--accent)" stroke-width="1.8" opacity="0.65"/>
-      <path d="M32 165 V 72 L 72 32 H 165" stroke="var(--accent-light)" stroke-width="1" stroke-dasharray="5 5" opacity="0.45"/>
-      <path d="M98 16 L 126 44 H 192" stroke="var(--accent)" stroke-width="1.3" opacity="0.55"/>
-      <path d="M16 98 L 44 126 V 192" stroke="var(--accent)" stroke-width="1.3" opacity="0.55"/>
-      <rect x="52" y="52" width="16" height="16" rx="3" transform="rotate(45 60 60)" stroke="var(--accent-light)" stroke-width="1.5" opacity="0.85"/>
-      <circle cx="192" cy="44" r="3.5" fill="var(--accent)"/>
-      <circle cx="44" cy="192" r="3.5" fill="var(--accent)"/>
-      <circle cx="210" cy="16" r="3" fill="var(--accent-light)"/>
-      <circle cx="16" cy="210" r="3" fill="var(--accent-light)"/>
-    </svg>
-
-    <div class="welcome-center">
-      <div class="welcome-logo-box" aria-label="Logo IntelliSense Tech">
-        <svg class="welcome-logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2" style="color: var(--accent);" opacity="0.85"/>
-          <path d="M16 24C16 19.58 19.58 16 24 16C28.42 16 32 19.58 32 24C32 28.42 28.42 32 24 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color: var(--accent-light);"/>
-          <circle cx="24" cy="24" r="4.5" fill="currentColor" style="color: var(--accent);"/>
-          <circle cx="24" cy="11" r="2.2" fill="currentColor" style="color: var(--accent-light);"/>
-          <circle cx="37" cy="24" r="2.2" fill="currentColor" style="color: var(--accent-light);"/>
-          <circle cx="14" cy="31" r="2.2" fill="currentColor" style="color: var(--accent-light);"/>
-        </svg>
-        <div class="welcome-logo-text">
-          <strong>IntelliSense</strong>
-          <span>Tech</span>
-        </div>
-      </div>
-
+    /* Seções / Páginas */
+<!-- ... existing ... -->
       <div class="welcome-actions">
         <button type="button" class="btn-iniciar" id="btnIniciarPortal">Iniciar</button>
 
-        <!-- Seletor de Temas na Página de Boas-Vindas -->
-        <div class="theme-dropdown" id="themeDropdown">
-          <button type="button" class="theme-trigger" id="themeTriggerBtn" aria-expanded="false">
+        <!-- Seletor Compacto de Temas com Seta -->
+        <div class="theme-cycle-bar" role="group" aria-label="Trocar tema visual">
+          <div class="theme-current-info">
             <span class="dot" id="currentThemeDot" style="background: #22543d;"></span>
-            <span>Temas</span>
-            <span style="font-size: 0.7rem; opacity: 0.8;">▾</span>
-          </button>
-
-          <div class="theme-menu" id="themeMenu" role="menu">
-            <button type="button" class="theme-option active" data-set-theme="dark-green" data-dot="#22543d">
-              <span class="theme-option-left">
-                <span class="dot" style="background: #22543d;"></span> Verde escuro
-              </span>
-              <span class="check-mark">✓</span>
-            </button>
-            <button type="button" class="theme-option" data-set-theme="vines-green" data-dot="#7fb08c">
-              <span class="theme-option-left">
-                <span class="dot" style="background: #7fb08c;"></span> Verde com vinhas
-              </span>
-              <span class="check-mark">✓</span>
-            </button>
-            <button type="button" class="theme-option" data-set-theme="blue" data-dot="#5cb3ff">
-              <span class="theme-option-left">
-                <span class="dot" style="background: #5cb3ff;"></span> Azul
-              </span>
-              <span class="check-mark">✓</span>
-            </button>
-            <button type="button" class="theme-option" data-set-theme="pink" data-dot="#ff9ec4">
-              <span class="theme-option-left">
-                <span class="dot" style="background: #ff9ec4;"></span> Rosa
-              </span>
-              <span class="check-mark">✓</span>
-            </button>
-            <button type="button" class="theme-option" data-set-theme="purple" data-dot="#9d4edd">
-              <span class="theme-option-left">
-                <span class="dot" style="background: #9d4edd; border: 1px solid #e4c4ff;"></span> Roxo
-              </span>
-              <span class="check-mark">✓</span>
-            </button>
-            <button type="button" class="theme-option" data-set-theme="light" data-dot="#f5f2eb">
-              <span class="theme-option-left">
-                <span class="dot" style="background: #f5f2eb; border: 1px solid #9c7a44;"></span> Claro
-              </span>
-              <span class="check-mark">✓</span>
-            </button>
-            <button type="button" class="theme-option" data-set-theme="dark" data-dot="#1d2029">
-              <span class="theme-option-left">
-                <span class="dot" style="background: #1d2029; border: 1px solid #d4b886;"></span> Escuro
-              </span>
-              <span class="check-mark">✓</span>
-            </button>
+            <span id="currentThemeName">Verde escuro</span>
           </div>
+          <button type="button" class="theme-arrow-btn prev" id="prevThemeBtn" title="Tema anterior" aria-label="Tema anterior">‹</button>
+          <button type="button" class="theme-arrow-btn next" id="nextThemeBtn" title="Próximo tema" aria-label="Próximo tema">›</button>
         </div>
       </div>
     </div>
@@ -1486,45 +1253,31 @@
     <circle cx="12" cy="165" r="2.5" fill="#d7f2e2" opacity="0.7"/>
   </svg>
 
-  <!-- 2. VINHAS REALISTAS (tema Verde com vinhas) -->
-  <svg class="corner-ornament ornament-top-left vine-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M-6 210 C 8 158, 22 126, 56 96 C 90 66, 112 36, 164 16 C 188 7, 206 2, 226 -4" stroke="#558b66" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>
-    <path d="M24 148 C 46 144, 64 152, 82 166" stroke="#6ca37c" stroke-width="1.8" stroke-linecap="round" opacity="0.78"/>
-    <path d="M68 85 C 62 62, 74 42, 92 30" stroke="#6ca37c" stroke-width="1.8" stroke-linecap="round" opacity="0.78"/>
-    <path d="M126 34 C 138 50, 154 58, 174 62" stroke="#7cb58c" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
-    <path d="M40 112 C 54 106, 62 118, 52 124 C 46 127, 44 119, 50 116" stroke="#a6d6b4" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
-    <path d="M104 52 C 114 64, 128 58, 122 48 C 118 43, 112 48, 116 53" stroke="#a6d6b4" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
-    <path d="M16 174 C -4 166, -6 144, 14 140 C 26 148, 26 164, 16 174 Z" fill="#4c845e" opacity="0.88"/>
-    <path d="M16 172 L 6 148" stroke="#bce5c8" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
-    <path d="M56 96 C 36 86, 36 62, 56 58 C 70 68, 70 86, 56 96 Z" fill="#6aa37a" opacity="0.9"/>
-    <path d="M56 94 L 46 68" stroke="#d0f0d9" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
-    <path d="M82 166 C 98 158, 114 170, 102 184 C 88 186, 80 176, 82 166 Z" fill="#5a946c" opacity="0.82"/>
-    <path d="M84 167 L 100 175" stroke="#bce5c8" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
-    <path d="M114 44 C 102 24, 116 8, 134 14 C 142 28, 130 42, 114 44 Z" fill="#7cb58c" opacity="0.88"/>
-    <path d="M115 43 L 124 19" stroke="#dcf6e4" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
-    <path d="M164 16 C 174 -2, 196 -4, 202 12 C 194 24, 178 26, 164 16 Z" fill="#669e76" opacity="0.85"/>
-    <path d="M166 16 L 192 8" stroke="#c8ecd7" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
-    <path d="M174 62 C 190 58, 202 70, 190 82 C 178 82, 172 72, 174 62 Z" fill="#88c298" opacity="0.75"/>
+  <!-- 2. ADEREÇOS VERMELHO E OURO AMARELO (tema Vermelho e ouro) -->
+  <svg class="corner-ornament ornament-top-left crimson-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 182 V 56 L 56 12 H 182" stroke="#ffbe0b" stroke-width="2" opacity="0.82"/>
+    <path d="M26 146 V 68 L 68 26 H 146" stroke="#ffd23f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/>
+    <polygon points="56,34 78,56 56,78 34,56" stroke="#ffd23f" stroke-width="1.6" fill="#5e0d1a" opacity="0.9"/>
+    <polygon points="56,44 68,56 56,68 44,56" fill="#ffbe0b" opacity="0.85"/>
+    <path d="M104 12 L 128 36 H 174" stroke="#ffd23f" stroke-width="1.4" opacity="0.72"/>
+    <path d="M12 104 L 36 128 V 174" stroke="#ffd23f" stroke-width="1.4" opacity="0.72"/>
+    <circle cx="174" cy="36" r="3.5" fill="#ffd23f"/>
+    <circle cx="36" cy="174" r="3.5" fill="#ffd23f"/>
+    <circle cx="182" cy="12" r="3" fill="#ffe680"/>
+    <circle cx="12" cy="182" r="3" fill="#ffe680"/>
   </svg>
 
-  <svg class="corner-ornament ornament-bottom-right vine-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M-6 210 C 8 158, 22 126, 56 96 C 90 66, 112 36, 164 16 C 188 7, 206 2, 226 -4" stroke="#558b66" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>
-    <path d="M24 148 C 46 144, 64 152, 82 166" stroke="#6ca37c" stroke-width="1.8" stroke-linecap="round" opacity="0.78"/>
-    <path d="M68 85 C 62 62, 74 42, 92 30" stroke="#6ca37c" stroke-width="1.8" stroke-linecap="round" opacity="0.78"/>
-    <path d="M126 34 C 138 50, 154 58, 174 62" stroke="#7cb58c" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
-    <path d="M40 112 C 54 106, 62 118, 52 124 C 46 127, 44 119, 50 116" stroke="#a6d6b4" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
-    <path d="M104 52 C 114 64, 128 58, 122 48 C 118 43, 112 48, 116 53" stroke="#a6d6b4" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
-    <path d="M16 174 C -4 166, -6 144, 14 140 C 26 148, 26 164, 16 174 Z" fill="#4c845e" opacity="0.88"/>
-    <path d="M16 172 L 6 148" stroke="#bce5c8" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
-    <path d="M56 96 C 36 86, 36 62, 56 58 C 70 68, 70 86, 56 96 Z" fill="#6aa37a" opacity="0.9"/>
-    <path d="M56 94 L 46 68" stroke="#d0f0d9" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
-    <path d="M82 166 C 98 158, 114 170, 102 184 C 88 186, 80 176, 82 166 Z" fill="#5a946c" opacity="0.82"/>
-    <path d="M84 167 L 100 175" stroke="#bce5c8" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
-    <path d="M114 44 C 102 24, 116 8, 134 14 C 142 28, 130 42, 114 44 Z" fill="#7cb58c" opacity="0.88"/>
-    <path d="M115 43 L 124 19" stroke="#dcf6e4" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
-    <path d="M164 16 C 174 -2, 196 -4, 202 12 C 194 24, 178 26, 164 16 Z" fill="#669e76" opacity="0.85"/>
-    <path d="M166 16 L 192 8" stroke="#c8ecd7" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
-    <path d="M174 62 C 190 58, 202 70, 190 82 C 178 82, 172 72, 174 62 Z" fill="#88c298" opacity="0.75"/>
+  <svg class="corner-ornament ornament-bottom-right crimson-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 182 V 56 L 56 12 H 182" stroke="#ffbe0b" stroke-width="2" opacity="0.82"/>
+    <path d="M26 146 V 68 L 68 26 H 146" stroke="#ffd23f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/>
+    <polygon points="56,34 78,56 56,78 34,56" stroke="#ffd23f" stroke-width="1.6" fill="#5e0d1a" opacity="0.9"/>
+    <polygon points="56,44 68,56 56,68 44,56" fill="#ffbe0b" opacity="0.85"/>
+    <path d="M104 12 L 128 36 H 174" stroke="#ffd23f" stroke-width="1.4" opacity="0.72"/>
+    <path d="M12 104 L 36 128 V 174" stroke="#ffd23f" stroke-width="1.4" opacity="0.72"/>
+    <circle cx="174" cy="36" r="3.5" fill="#ffd23f"/>
+    <circle cx="36" cy="174" r="3.5" fill="#ffd23f"/>
+    <circle cx="182" cy="12" r="3" fill="#ffe680"/>
+    <circle cx="12" cy="182" r="3" fill="#ffe680"/>
   </svg>
 
   <!-- 3. ADEREÇOS AZUIS / ONDAS DIGITAIS (tema Azul) -->
@@ -1628,6 +1381,7 @@
           class="hero-bg-image"
           src="https://www.fortics.com.br/wordpress/wp-content/webp-express/webp-images/doc-root/wordpress/wp-content/uploads/2021/03/imagem-girls-in-tech-1080x675.png.webp"
           alt="Fundo tecnológico IntelliSense"
+          loading="lazy"
         />
         <div class="hero-shade"></div>
 
@@ -1678,6 +1432,8 @@
           <span>✎ <strong>Modo de Edição:</strong> Alterando ficha selecionada</span>
           <button type="button" id="cancelEditBtn">Cancelar edição</button>
         </div>
+
+        <div class="feedback-banner" id="formFeedback"></div>
 
         <form id="cadastroForm" novalidate>
           <div class="section-label">
@@ -1890,10 +1646,13 @@
               Painel de Registros (<span id="countHistory">0</span>)
             </h2>
             <div class="dev-topbar-actions">
+              <button type="button" class="btn-export" id="refreshDataBtn">↻ Atualizar</button>
               <button type="button" class="btn-export" id="exportCsvBtn">↓ Exportar Planilha</button>
               <button type="button" class="btn-clear" id="devLogoutBtn" style="padding: 0.5rem 1rem;">Sair</button>
             </div>
           </div>
+
+          <div class="feedback-banner" id="devFeedback"></div>
 
           <!-- Resumo Numérico (Mini-Dashboard) -->
           <div class="stats-grid">
@@ -1940,56 +1699,107 @@
     const FIREBASE_DB_URL = 'https://intellisense-portal-default-rtdb.firebaseio.com';
     const THEME_KEY = 'portal_tema_v12';
     const DEV_PASS = '123';
+    const CACHE_TTL_MS = 30000; // Reutiliza cache em memória por 30s para evitar chamadas redundantes
+
+    const THEMES = [
+      { id: 'dark-green', label: 'Verde escuro', dot: '#22543d' },
+      { id: 'crimson-gold', label: 'Vermelho e ouro', dot: '#ffd23f' },
+      { id: 'blue', label: 'Azul', dot: '#5cb3ff' },
+      { id: 'pink', label: 'Rosa', dot: '#ff9ec4' },
+      { id: 'purple', label: 'Roxo', dot: '#9d4edd' },
+      { id: 'light', label: 'Claro', dot: '#f5f2eb' },
+      { id: 'dark', label: 'Escuro', dot: '#1d2029' }
+    ];
 
     let cadastrosAtivos = [];
     let historicoRegistros = [];
+    let ultimaAtualizacaoNuvem = 0;
+    let promessaCarregamentoAtual = null;
     let editIndex = null;
     let devAutenticado = false;
     let filtroStatusAtual = 'Todos';
     let termoBuscaAtual = '';
+    let temaAtualIndex = 0;
 
     /* =========================================
        TELA DE BOAS-VINDAS (SPLASH SCREEN)
        ========================================= */
     const welcomeScreen = document.getElementById('welcomeScreen');
     const btnIniciarPortal = document.getElementById('btnIniciarPortal');
-    const themeMenu = document.getElementById('themeMenu');
-    const themeTriggerBtn = document.getElementById('themeTriggerBtn');
 
     btnIniciarPortal.addEventListener('click', () => {
-      themeMenu.classList.remove('open');
-      themeTriggerBtn.setAttribute('aria-expanded', 'false');
       welcomeScreen.classList.add('hidden');
     });
 
+    function exibirFeedback(elementId, mensagem) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.textContent = mensagem;
+      el.style.display = 'block';
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.style.display = 'none';
+      }, 4000);
+    }
+
     /* =========================================
-       SINCRONIZAÇÃO COM FIREBASE REALTIME DB
+       SINCRONIZAÇÃO COM FIREBASE + CACHE EM MEMÓRIA
        ========================================= */
-    async function carregarDadosNuvem() {
-      try {
-        const [resAtivos, resHist] = await Promise.all([
-          fetch(`${FIREBASE_DB_URL}/cadastros_ativos.json`),
-          fetch(`${FIREBASE_DB_URL}/historico.json`)
-        ]);
-        const dadosAtivos = await resAtivos.json();
-        const dadosHist = await resHist.json();
+    async function carregarDadosNuvem(forcarAtualizacao = false) {
+      const agora = Date.now();
+      const cacheValido = !forcarAtualizacao && ultimaAtualizacaoNuvem > 0 && (agora - ultimaAtualizacaoNuvem) < CACHE_TTL_MS;
 
-        cadastrosAtivos = Array.isArray(dadosAtivos) ? dadosAtivos.filter(Boolean) : [];
-        historicoRegistros = Array.isArray(dadosHist) ? dadosHist.filter(Boolean) : [];
-
+      if (cacheValido) {
         renderizarCadastros();
         if (devAutenticado) {
           atualizarEstatisticasDev();
           renderizarHistorico();
         }
-      } catch (err) {
-        console.error('Erro ao carregar dados do Firebase:', err);
+        return;
       }
+
+      if (promessaCarregamentoAtual) {
+        return promessaCarregamentoAtual;
+      }
+
+      promessaCarregamentoAtual = (async () => {
+        try {
+          const [resAtivos, resHist] = await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/cadastros_ativos.json`),
+            fetch(`${FIREBASE_DB_URL}/historico.json`)
+          ]);
+
+          if (!resAtivos.ok || !resHist.ok) {
+            throw new Error('Falha na resposta do Firebase');
+          }
+
+          const dadosAtivos = await resAtivos.json();
+          const dadosHist = await resHist.json();
+
+          cadastrosAtivos = Array.isArray(dadosAtivos) ? dadosAtivos.filter(Boolean) : [];
+          historicoRegistros = Array.isArray(dadosHist) ? dadosHist.filter(Boolean) : [];
+          ultimaAtualizacaoNuvem = Date.now();
+
+          renderizarCadastros();
+          if (devAutenticado) {
+            atualizarEstatisticasDev();
+            renderizarHistorico();
+          }
+        } catch (err) {
+          console.error('Erro ao carregar dados do Firebase:', err);
+          exibirFeedback('formFeedback', 'Não foi possível sincronizar com a nuvem no momento.');
+          exibirFeedback('devFeedback', 'Não foi possível atualizar os registros da nuvem.');
+        } finally {
+          promessaCarregamentoAtual = null;
+        }
+      })();
+
+      return promessaCarregamentoAtual;
     }
 
     async function salvarDadosNuvem() {
       try {
-        await Promise.all([
+        const [resAtivos, resHist] = await Promise.all([
           fetch(`${FIREBASE_DB_URL}/cadastros_ativos.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
@@ -2001,8 +1811,15 @@
             body: JSON.stringify(historicoRegistros)
           })
         ]);
+
+        if (!resAtivos.ok || !resHist.ok) {
+          throw new Error('Falha ao gravar no Firebase');
+        }
+
+        ultimaAtualizacaoNuvem = Date.now();
       } catch (err) {
         console.error('Erro ao salvar dados no Firebase:', err);
+        exibirFeedback('formFeedback', 'Erro ao salvar os dados na nuvem. Tente novamente.');
       }
     }
 
@@ -2029,19 +1846,23 @@
     const navButtons = document.querySelectorAll('.nav-btn');
     const pageSections = document.querySelectorAll('.page-section');
 
-    async function irParaPagina(pageName) {
+    function irParaPagina(pageName) {
       pageSections.forEach(sec => sec.classList.remove('active'));
       navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageName));
 
       const target = document.getElementById(`page-${pageName}`);
       if (target) target.classList.add('active');
 
-      if (pageName === 'form' || pageName === 'dev') {
-        await carregarDadosNuvem();
-      }
-      if (pageName === 'dev') {
+      if (pageName === 'form') {
+        renderizarCadastros();
+        carregarDadosNuvem(false);
+      } else if (pageName === 'dev') {
         atualizarVisaoDev();
+        if (devAutenticado) {
+          carregarDadosNuvem(false);
+        }
       }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2050,46 +1871,48 @@
     });
 
     /* =========================================
-       DROPDOWN DE TEMAS VISUAIS
+       SELETOR DE TEMAS VISUAIS EM CICLO COM SETA
        ========================================= */
-    const themeOptions = document.querySelectorAll('.theme-option');
     const currentThemeDot = document.getElementById('currentThemeDot');
+    const currentThemeName = document.getElementById('currentThemeName');
+    const prevThemeBtn = document.getElementById('prevThemeBtn');
+    const nextThemeBtn = document.getElementById('nextThemeBtn');
 
-    themeTriggerBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const aberto = themeMenu.classList.toggle('open');
-      themeTriggerBtn.setAttribute('aria-expanded', aberto);
-    });
+    function aplicarTema(temaId) {
+      const idx = THEMES.findIndex(t => t.id === temaId);
+      temaAtualIndex = idx >= 0 ? idx : 0;
+      const temaObj = THEMES[temaAtualIndex];
 
-    document.addEventListener('click', (e) => {
-      if (!themeMenu.contains(e.target) && e.target !== themeTriggerBtn) {
-        themeMenu.classList.remove('open');
-        themeTriggerBtn.setAttribute('aria-expanded', 'false');
+      document.documentElement.setAttribute('data-theme', temaObj.id);
+      currentThemeDot.style.background = temaObj.dot;
+      currentThemeName.textContent = temaObj.label;
+
+      try {
+        localStorage.setItem(THEME_KEY, temaObj.id);
+      } catch (e) {
+        // Ignora bloqueio de storage em ambientes restritos
       }
-    });
-
-    function aplicarTema(tema) {
-      document.documentElement.setAttribute('data-theme', tema);
-      localStorage.setItem(THEME_KEY, tema);
-      themeOptions.forEach(opt => {
-        const ativo = opt.dataset.setTheme === tema;
-        opt.classList.toggle('active', ativo);
-        if (ativo && opt.dataset.dot) {
-          currentThemeDot.style.background = opt.dataset.dot;
-        }
-      });
     }
 
-    themeOptions.forEach(opt => {
-      opt.addEventListener('click', () => {
-        aplicarTema(opt.dataset.setTheme);
-        themeMenu.classList.remove('open');
-        themeTriggerBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
+    function trocarTemaPorDelta(delta) {
+      const total = THEMES.length;
+      const proximoIdx = (temaAtualIndex + delta + total) % total;
+      aplicarTema(THEMES[proximoIdx].id);
+    }
 
-    const temaSalvo = localStorage.getItem(THEME_KEY);
-    if (temaSalvo) aplicarTema(temaSalvo);
+    prevThemeBtn.addEventListener('click', () => trocarTemaPorDelta(-1));
+    nextThemeBtn.addEventListener('click', () => trocarTemaPorDelta(1));
+
+    try {
+      const temaSalvo = localStorage.getItem(THEME_KEY);
+      if (temaSalvo && temaSalvo !== 'vines-green') {
+        aplicarTema(temaSalvo);
+      } else {
+        aplicarTema('dark-green');
+      }
+    } catch (e) {
+      aplicarTema('dark-green');
+    }
 
     /* =========================================
        CAMPOS CONDICIONAIS
@@ -2125,7 +1948,9 @@
 
     function formatarDataBR(isoDate) {
       if (!isoDate) return '';
-      const [ano, mes, dia] = isoDate.split('-');
+      const partes = isoDate.split('-');
+      if (partes.length !== 3) return isoDate;
+      const [ano, mes, dia] = partes;
       return `${dia}/${mes}/${ano}`;
     }
 
@@ -2196,7 +2021,7 @@
       }
 
       if (!termos.checked) {
-        alert('Marque a caixa de confirmação antes de enviar.');
+        exibirFeedback('formFeedback', 'Marque a caixa de confirmação antes de enviar.');
         valido = false;
       }
 
@@ -2217,6 +2042,7 @@
 
     function editarCadastro(index) {
       const item = cadastrosAtivos[index];
+      if (!item) return;
       editIndex = index;
 
       document.getElementById('nome').value = item.nome;
@@ -2241,25 +2067,24 @@
     }
 
     async function removerCadastro(index) {
-      if (confirm('Deseja remover este cadastro?')) {
-        if (editIndex === index) sairModoEdicao();
-        const removido = cadastrosAtivos[index];
+      if (editIndex === index) sairModoEdicao();
+      const removido = cadastrosAtivos[index];
+      if (!removido) return;
 
-        historicoRegistros.unshift({
-          ...removido,
-          acao: 'Removido',
-          registradoEm: new Date().toLocaleString('pt-BR')
-        });
+      historicoRegistros.unshift({
+        ...removido,
+        acao: 'Removido',
+        registradoEm: new Date().toLocaleString('pt-BR')
+      });
 
-        cadastrosAtivos.splice(index, 1);
-        await salvarDadosNuvem();
-
-        renderizarCadastros();
-        if (devAutenticado) {
-          atualizarEstatisticasDev();
-          renderizarHistorico();
-        }
+      cadastrosAtivos.splice(index, 1);
+      renderizarCadastros();
+      if (devAutenticado) {
+        atualizarEstatisticasDev();
+        renderizarHistorico();
       }
+
+      await salvarDadosNuvem();
     }
 
     function montarDetalhesExtras(item) {
@@ -2284,7 +2109,8 @@
 
       recordsSection.style.display = 'block';
       countRecords.textContent = cadastrosAtivos.length;
-      recordsList.innerHTML = '';
+
+      const fragment = document.createDocumentFragment();
 
       cadastrosAtivos.forEach((item, index) => {
         const div = document.createElement('div');
@@ -2309,8 +2135,10 @@
             <button type="button" class="btn-icon remove" onclick="removerCadastro(${index})">✕</button>
           </div>
         `;
-        recordsList.appendChild(div);
+        fragment.appendChild(div);
       });
+
+      recordsList.replaceChildren(fragment);
     }
 
     /* =========================================
@@ -2356,7 +2184,8 @@
         return;
       }
 
-      historyList.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+
       filtrados.forEach(item => {
         const div = document.createElement('div');
         div.className = 'record-item';
@@ -2381,8 +2210,10 @@
             ${item.observacoes ? `<div class="record-bio">"${escapeHtml(item.observacoes)}"</div>` : ''}
           </div>
         `;
-        historyList.appendChild(div);
+        fragment.appendChild(div);
       });
+
+      historyList.replaceChildren(fragment);
     }
 
     const devSearchInput = document.getElementById('devSearchInput');
@@ -2402,9 +2233,23 @@
       });
     });
 
+    document.getElementById('refreshDataBtn').addEventListener('click', async () => {
+      await carregarDadosNuvem(true);
+    });
+
+    function formatarCelulaExcelTexto(valor) {
+      const limpo = String(valor || '').replace(/"/g, '""');
+      return `"=""${limpo}"""`;
+    }
+
+    function formatarCelulaCsvPadrao(valor) {
+      const limpo = String(valor || '').replace(/"/g, '""');
+      return `"${limpo}"`;
+    }
+
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
       if (historicoRegistros.length === 0) {
-        alert('Não há registros para exportar ainda.');
+        exibirFeedback('devFeedback', 'Não há registros para exportar ainda.');
         return;
       }
 
@@ -2423,21 +2268,23 @@
 
       const linhas = historicoRegistros.map(item => {
         const detalheCat = item.curso || item.stack || item.disciplina || item.outroPerfil || '';
+        const dataFormatada = formatarDataBR(item.nascimento);
+
         return [
-          item.acao || 'Cadastrado',
-          item.nome || '',
-          formatarDataBR(item.nascimento),
-          item.email || '',
-          item.perfil || '',
-          detalheCat,
-          item.telefone || '',
-          item.cidade || '',
-          (item.observacoes || '').replace(/\r?\n/g, ' '),
-          item.registradoEm || ''
-        ].map(valor => `"${String(valor).replace(/"/g, '""')}"`).join(';');
+          formatarCelulaCsvPadrao(item.acao || 'Cadastrado'),
+          formatarCelulaCsvPadrao(item.nome || ''),
+          dataFormatada ? formatarCelulaExcelTexto(dataFormatada) : formatarCelulaCsvPadrao(''),
+          formatarCelulaCsvPadrao(item.email || ''),
+          formatarCelulaCsvPadrao(item.perfil || ''),
+          formatarCelulaCsvPadrao(detalheCat),
+          formatarCelulaCsvPadrao(item.telefone || ''),
+          formatarCelulaCsvPadrao(item.cidade || ''),
+          formatarCelulaCsvPadrao((item.observacoes || '').replace(/\r?\n/g, ' ')),
+          formatarCelulaCsvPadrao(item.registradoEm || '')
+        ].join(';');
       });
 
-      const csvConteudo = '\uFEFF' + [cabecalho.join(';'), ...linhas].join('\n');
+      const csvConteudo = '\uFEFF' + [cabecalho.join(';'), ...linhas].join('\r\n');
       const blob = new Blob([csvConteudo], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
 
@@ -2463,8 +2310,6 @@
       submitBtn.disabled = true;
       const textoOriginalBtn = submitBtn.textContent;
       submitBtn.textContent = 'Salvando...';
-
-      await carregarDadosNuvem();
 
       const perfil = perfilSelect.value;
 
@@ -2494,20 +2339,21 @@
         successBanner.innerHTML = '✦ <strong>Cadastro concluído com sucesso!</strong>';
       }
 
-      await salvarDadosNuvem();
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = textoOriginalBtn;
-
-      sairModoEdicao();
       renderizarCadastros();
       if (devAutenticado) {
         atualizarEstatisticasDev();
         renderizarHistorico();
       }
 
+      await salvarDadosNuvem();
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = textoOriginalBtn;
+
+      sairModoEdicao();
       successBanner.style.display = 'block';
-      setTimeout(() => {
+      clearTimeout(successBanner._timer);
+      successBanner._timer = setTimeout(() => {
         successBanner.style.display = 'none';
       }, 4000);
     });
@@ -2539,8 +2385,8 @@
         fieldDevPass.classList.remove('error');
         devPassword.value = '';
         devAutenticado = true;
-        await carregarDadosNuvem();
         atualizarVisaoDev();
+        await carregarDadosNuvem(false);
       } else {
         fieldDevPass.classList.add('error');
       }
@@ -2555,7 +2401,7 @@
       atualizarVisaoDev();
     });
 
-    carregarDadosNuvem();
+    carregarDadosNuvem(true);
   </script>
 </body>
 </html>
