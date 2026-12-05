@@ -509,7 +509,6 @@
       margin-bottom: 1.8rem;
     }
 
-    /* Página Exclusiva de Temas — minimalista e sem lista de ordem */
     .theme-page-box {
       display: flex;
       flex-direction: column;
@@ -943,7 +942,7 @@
       background: var(--accent-soft);
       border: 1px solid var(--accent);
       color: var(--accent-light);
-      text-decoration: none;
+      cursor: pointer;
       flex-shrink: 0;
       transition: background-color 0.18s ease, color 0.18s ease;
     }
@@ -951,6 +950,151 @@
     .phone-call-btn:hover {
       background: var(--accent);
       color: var(--accent-text);
+    }
+
+    /* Simulador de App Telefone (Modal para demonstração no PC) */
+    .phone-sim-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+    }
+
+    .phone-sim-backdrop.open {
+      display: flex;
+    }
+
+    .phone-sim-device {
+      width: 100%;
+      max-width: 330px;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 34px;
+      padding: 1.35rem 1.25rem 1.5rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.9rem;
+    }
+
+    .phone-sim-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .phone-sim-close {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .phone-sim-caller {
+      margin-top: 0.2rem;
+    }
+
+    .phone-sim-caller small {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .phone-sim-caller h3 {
+      font-size: 1.25rem;
+      color: var(--accent-light);
+      margin-top: 0.2rem;
+    }
+
+    .phone-sim-number {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+    }
+
+    .phone-sim-status {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      min-height: 1.2rem;
+    }
+
+    .phone-sim-status.calling {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .phone-sim-keypad {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+
+    .phone-key {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 0.55rem 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .phone-key:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .phone-sim-actions {
+      width: 100%;
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 0.2rem;
+    }
+
+    .btn-call-start {
+      flex: 1;
+      background: #22c55e;
+      color: #06140b;
+      border: none;
+      border-radius: 999px;
+      padding: 0.78rem 1rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-call-hangup {
+      flex: 1;
+      background: var(--danger);
+      color: #1c0508;
+      border: none;
+      border-radius: 999px;
+      padding: 0.78rem 1rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
     .dev-login {
@@ -1339,11 +1483,11 @@
             <span>Telefone</span>
             <div class="phone-row">
               <strong>(86) 4002-8922</strong>
-              <a class="phone-call-btn" href="tel:08640028922" aria-label="Ligar para (86) 4002-8922" title="Ligar para (86) 4002-8922">
+              <button type="button" class="phone-call-btn" id="openPhoneSimBtn" aria-label="Abrir simulador de telefone para (86) 4002-8922" title="Abrir app Telefone (simulação)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                 </svg>
-              </a>
+              </button>
             </div>
           </div>
           <div class="contact-box">
@@ -1431,10 +1575,49 @@
     </section>
   </div>
 
+  <!-- Simulador de App Telefone para Demonstração no PC -->
+  <div class="phone-sim-backdrop" id="phoneSimModal" role="dialog" aria-modal="true" aria-labelledby="phoneSimTitle">
+    <div class="phone-sim-device">
+      <div class="phone-sim-top">
+        <span>App Telefone • Demo</span>
+        <button type="button" class="phone-sim-close" id="closePhoneSimBtn">Fechar</button>
+      </div>
+
+      <div class="phone-sim-caller">
+        <small>Contato da Empresa</small>
+        <h3 id="phoneSimTitle">IntelliSense Tech</h3>
+      </div>
+
+      <div class="phone-sim-number" id="phoneSimNumberDisplay">(86) 4002-8922</div>
+      <div class="phone-sim-status" id="phoneSimStatus">Pronto para chamada simulada</div>
+
+      <div class="phone-sim-keypad" aria-label="Teclado numérico">
+        <button type="button" class="phone-key" data-digit="1">1</button>
+        <button type="button" class="phone-key" data-digit="2">2</button>
+        <button type="button" class="phone-key" data-digit="3">3</button>
+        <button type="button" class="phone-key" data-digit="4">4</button>
+        <button type="button" class="phone-key" data-digit="5">5</button>
+        <button type="button" class="phone-key" data-digit="6">6</button>
+        <button type="button" class="phone-key" data-digit="7">7</button>
+        <button type="button" class="phone-key" data-digit="8">8</button>
+        <button type="button" class="phone-key" data-digit="9">9</button>
+        <button type="button" class="phone-key" data-digit="*">*</button>
+        <button type="button" class="phone-key" data-digit="0">0</button>
+        <button type="button" class="phone-key" data-digit="#">#</button>
+      </div>
+
+      <div class="phone-sim-actions">
+        <button type="button" class="btn-call-start" id="startCallSimBtn">Ligar</button>
+        <button type="button" class="btn-call-hangup" id="hangupCallSimBtn">Encerrar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const FIREBASE_DB_URL = 'https://intellisense-portal-default-rtdb.firebaseio.com';
-    const THEME_KEY = 'portal_tema_v16';
+    const THEME_KEY = 'portal_tema_v17';
     const DEV_PASS = '123';
+    const EMPRESA_FONE = '(86) 4002-8922';
 
     const THEMES = [
       { id: 'dark-green', name: 'Verde escuro', dot: '#22543d' },
@@ -1594,6 +1777,63 @@
 
     const idxInicial = THEMES.findIndex(t => t.id === temaSalvo);
     aplicarTemaPorIndice(idxInicial >= 0 ? idxInicial : 0);
+
+    // Simulador do App Telefone
+    const phoneSimModal = document.getElementById('phoneSimModal');
+    const openPhoneSimBtn = document.getElementById('openPhoneSimBtn');
+    const closePhoneSimBtn = document.getElementById('closePhoneSimBtn');
+    const phoneSimNumberDisplay = document.getElementById('phoneSimNumberDisplay');
+    const phoneSimStatus = document.getElementById('phoneSimStatus');
+    const startCallSimBtn = document.getElementById('startCallSimBtn');
+    const hangupCallSimBtn = document.getElementById('hangupCallSimBtn');
+    let callSimTimer = null;
+
+    function resetarSimuladorTelefone() {
+      clearTimeout(callSimTimer);
+      phoneSimNumberDisplay.textContent = EMPRESA_FONE;
+      phoneSimStatus.textContent = 'Pronto para chamada simulada';
+      phoneSimStatus.classList.remove('calling');
+    }
+
+    openPhoneSimBtn.addEventListener('click', () => {
+      resetarSimuladorTelefone();
+      phoneSimModal.classList.add('open');
+    });
+
+    closePhoneSimBtn.addEventListener('click', () => {
+      resetarSimuladorTelefone();
+      phoneSimModal.classList.remove('open');
+    });
+
+    phoneSimModal.addEventListener('click', (e) => {
+      if (e.target === phoneSimModal) {
+        resetarSimuladorTelefone();
+        phoneSimModal.classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('.phone-key').forEach(key => {
+      key.addEventListener('click', () => {
+        const atual = phoneSimNumberDisplay.textContent;
+        phoneSimNumberDisplay.textContent = atual === EMPRESA_FONE ? key.dataset.digit : atual + key.dataset.digit;
+      });
+    });
+
+    startCallSimBtn.addEventListener('click', () => {
+      clearTimeout(callSimTimer);
+      const numero = phoneSimNumberDisplay.textContent;
+      phoneSimStatus.textContent = `Chamando ${numero}...`;
+      phoneSimStatus.classList.add('calling');
+      callSimTimer = setTimeout(() => {
+        phoneSimStatus.textContent = `Em chamada com IntelliSense Tech (${numero})`;
+      }, 1500);
+    });
+
+    hangupCallSimBtn.addEventListener('click', () => {
+      clearTimeout(callSimTimer);
+      phoneSimStatus.textContent = 'Chamada encerrada';
+      phoneSimStatus.classList.remove('calling');
+    });
 
     const perfilSelect = document.getElementById('perfil');
     const condEstudante = document.getElementById('cond-estudante');
