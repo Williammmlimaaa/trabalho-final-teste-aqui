@@ -6,18 +6,15 @@
   <title>IntelliSense Tech — Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* =========================================
-       7 TEMAS VISUAIS COM ADEREÇOS PRÓPRIOS
-       ========================================= */
     :root, [data-theme="dark-green"] {
       --bg-base: #0b1410;
-      --bg-gradient: radial-gradient(circle at 20% 10%, #172e24 0%, #0b1410 58%, #070d0a 100%);
-      --card-bg: rgba(255, 255, 255, 0.04);
-      --card-border: rgba(166, 212, 186, 0.25);
-      --input-bg: rgba(0, 0, 0, 0.32);
+      --bg-gradient: radial-gradient(circle at 20% 10%, #172e24 0%, #0b1410 60%, #070d0a 100%);
+      --card-bg: rgba(16, 31, 24, 0.92);
+      --card-border: rgba(166, 212, 186, 0.26);
+      --input-bg: rgba(7, 15, 11, 0.72);
       --accent: #7ec49b;
       --accent-light: #d7f2e2;
       --accent-text: #09130e;
@@ -26,50 +23,17 @@
       --danger: #e87c7c;
       --success: #7fd1ae;
       --select-bg: #11211a;
-      --shadow-card: 0 24px 50px rgba(0, 0, 0, 0.45);
-      --hero-overlay: linear-gradient(135deg, rgba(8, 17, 13, 0.88) 0%, rgba(14, 30, 23, 0.72) 55%, rgba(7, 13, 10, 0.85) 100%);
-      --clock-bg: rgba(9, 19, 14, 0.72);
-      --glitter-opacity: 0;
-      --crimson-opacity: 0;
-      --gothic-opacity: 0;
-      --techgrid-opacity: 1;
-      --blue-opacity: 0;
-      --solar-opacity: 0;
-      --noir-opacity: 0;
-    }
-
-    [data-theme="crimson-gold"] {
-      --bg-base: #1b0509;
-      --bg-gradient: radial-gradient(circle at 80% 15%, #4a0c16 0%, #1b0509 62%, #0d0204 100%);
-      --card-bg: rgba(58, 10, 18, 0.78);
-      --card-border: rgba(255, 210, 63, 0.36);
-      --input-bg: rgba(18, 2, 5, 0.48);
-      --accent: #ffd23f;
-      --accent-light: #ffe680;
-      --accent-text: #1c0508;
-      --text-main: #fff7e6;
-      --text-muted: #e0b589;
-      --danger: #ff7b7b;
-      --success: #7fd1ae;
-      --select-bg: #26070c;
-      --shadow-card: 0 24px 50px rgba(10, 1, 3, 0.58);
-      --hero-overlay: linear-gradient(135deg, rgba(24, 4, 8, 0.90) 0%, rgba(64, 12, 20, 0.72) 55%, rgba(14, 2, 5, 0.88) 100%);
-      --clock-bg: rgba(26, 5, 9, 0.80);
-      --glitter-opacity: 0;
-      --crimson-opacity: 1;
-      --gothic-opacity: 0;
-      --techgrid-opacity: 0;
-      --blue-opacity: 0;
-      --solar-opacity: 0;
-      --noir-opacity: 0;
+      --shadow-card: 0 18px 36px rgba(0, 0, 0, 0.38);
+      --hero-overlay: linear-gradient(135deg, rgba(8, 17, 13, 0.88) 0%, rgba(14, 30, 23, 0.74) 55%, rgba(7, 13, 10, 0.88) 100%);
+      --clock-bg: rgba(9, 19, 14, 0.85);
     }
 
     [data-theme="blue"] {
       --bg-base: #081224;
-      --bg-gradient: radial-gradient(circle at 22% 14%, #132c56 0%, #0a1730 58%, #050b18 100%);
-      --card-bg: rgba(18, 38, 74, 0.72);
-      --card-border: rgba(110, 178, 255, 0.34);
-      --input-bg: rgba(5, 12, 26, 0.48);
+      --bg-gradient: radial-gradient(circle at 22% 14%, #132c56 0%, #0a1730 60%, #050b18 100%);
+      --card-bg: rgba(13, 29, 58, 0.92);
+      --card-border: rgba(110, 178, 255, 0.32);
+      --input-bg: rgba(6, 15, 32, 0.75);
       --accent: #5cb3ff;
       --accent-light: #d6ecff;
       --accent-text: #061021;
@@ -78,24 +42,55 @@
       --danger: #f28482;
       --success: #7fd1ae;
       --select-bg: #0d1d3b;
-      --shadow-card: 0 24px 52px rgba(3, 9, 22, 0.6);
-      --hero-overlay: linear-gradient(135deg, rgba(7, 16, 34, 0.90) 0%, rgba(16, 38, 76, 0.74) 55%, rgba(5, 11, 24, 0.88) 100%);
-      --clock-bg: rgba(8, 19, 40, 0.82);
-      --glitter-opacity: 0.55;
-      --crimson-opacity: 0;
-      --gothic-opacity: 0;
-      --techgrid-opacity: 0;
-      --blue-opacity: 1;
-      --solar-opacity: 0;
-      --noir-opacity: 0;
+      --shadow-card: 0 18px 36px rgba(3, 9, 22, 0.45);
+      --hero-overlay: linear-gradient(135deg, rgba(7, 16, 34, 0.88) 0%, rgba(16, 38, 76, 0.74) 55%, rgba(5, 11, 24, 0.88) 100%);
+      --clock-bg: rgba(8, 19, 40, 0.88);
+    }
+
+    [data-theme="red"] {
+      --bg-base: #1f090d;
+      --bg-gradient: radial-gradient(circle at 20% 12%, #4a121c 0%, #1f090d 60%, #110407 100%);
+      --card-bg: rgba(42, 12, 18, 0.92);
+      --card-border: rgba(255, 138, 152, 0.32);
+      --input-bg: rgba(20, 5, 8, 0.75);
+      --accent: #ff5c72;
+      --accent-light: #ffd6dc;
+      --accent-text: #210509;
+      --text-main: #fff2f4;
+      --text-muted: #d69ca4;
+      --danger: #ff9e9e;
+      --success: #7fd1ae;
+      --select-bg: #2b0c12;
+      --shadow-card: 0 18px 36px rgba(15, 2, 5, 0.45);
+      --hero-overlay: linear-gradient(135deg, rgba(24, 6, 10, 0.88) 0%, rgba(58, 15, 23, 0.74) 55%, rgba(17, 4, 7, 0.88) 100%);
+      --clock-bg: rgba(28, 7, 11, 0.88);
+    }
+
+    [data-theme="yellow"] {
+      --bg-base: #241b05;
+      --bg-gradient: radial-gradient(circle at 20% 12%, #523d0a 0%, #241b05 60%, #140f02 100%);
+      --card-bg: rgba(46, 35, 9, 0.92);
+      --card-border: rgba(250, 204, 72, 0.34);
+      --input-bg: rgba(22, 16, 4, 0.75);
+      --accent: #facc15;
+      --accent-light: #fef08a;
+      --accent-text: #1f1702;
+      --text-main: #fffbeb;
+      --text-muted: #d8c68a;
+      --danger: #f87171;
+      --success: #4ade80;
+      --select-bg: #332607;
+      --shadow-card: 0 18px 36px rgba(15, 11, 2, 0.45);
+      --hero-overlay: linear-gradient(135deg, rgba(28, 21, 5, 0.88) 0%, rgba(66, 49, 10, 0.72) 55%, rgba(20, 15, 2, 0.88) 100%);
+      --clock-bg: rgba(31, 23, 6, 0.88);
     }
 
     [data-theme="pink"] {
       --bg-base: #fff0f6;
-      --bg-gradient: linear-gradient(135deg, #ffe2ee 0%, #fff5f9 50%, #fce0ec 100%);
-      --card-bg: rgba(255, 255, 255, 0.8);
+      --bg-gradient: linear-gradient(135deg, #ffe2ee 0%, #fff5f9 55%, #fce0ec 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
       --card-border: rgba(219, 138, 168, 0.42);
-      --input-bg: rgba(255, 245, 249, 0.92);
+      --input-bg: #fff7fa;
       --accent: #d66892;
       --accent-light: #9e3b63;
       --accent-text: #ffffff;
@@ -104,24 +99,17 @@
       --danger: #d9435f;
       --success: #2e8b67;
       --select-bg: #fff5f8;
-      --shadow-card: 0 20px 45px rgba(214, 104, 146, 0.18);
+      --shadow-card: 0 16px 32px rgba(214, 104, 146, 0.16);
       --hero-overlay: linear-gradient(135deg, rgba(255, 240, 246, 0.90) 0%, rgba(255, 224, 236, 0.78) 55%, rgba(252, 224, 236, 0.88) 100%);
-      --clock-bg: rgba(255, 244, 249, 0.85);
-      --glitter-opacity: 1;
-      --crimson-opacity: 0;
-      --gothic-opacity: 0;
-      --techgrid-opacity: 0;
-      --blue-opacity: 0;
-      --solar-opacity: 0;
-      --noir-opacity: 0;
+      --clock-bg: rgba(255, 244, 249, 0.92);
     }
 
     [data-theme="purple"] {
       --bg-base: #160c24;
-      --bg-gradient: radial-gradient(circle at 22% 14%, #341954 0%, #1b0e2d 56%, #0d0617 100%);
-      --card-bg: rgba(38, 19, 64, 0.74);
+      --bg-gradient: radial-gradient(circle at 22% 14%, #341954 0%, #1b0e2d 60%, #0d0617 100%);
+      --card-bg: rgba(34, 17, 58, 0.92);
       --card-border: rgba(196, 143, 255, 0.34);
-      --input-bg: rgba(14, 6, 26, 0.48);
+      --input-bg: rgba(15, 7, 28, 0.75);
       --accent: #b87cff;
       --accent-light: #ebd6ff;
       --accent-text: #140824;
@@ -130,22 +118,15 @@
       --danger: #f27b9b;
       --success: #7fd1ae;
       --select-bg: #1e0f33;
-      --shadow-card: 0 24px 52px rgba(9, 3, 18, 0.62);
+      --shadow-card: 0 18px 36px rgba(9, 3, 18, 0.48);
       --hero-overlay: linear-gradient(135deg, rgba(16, 7, 30, 0.90) 0%, rgba(44, 20, 72, 0.74) 55%, rgba(11, 5, 20, 0.88) 100%);
-      --clock-bg: rgba(22, 10, 38, 0.82);
-      --glitter-opacity: 0.75;
-      --crimson-opacity: 0;
-      --gothic-opacity: 1;
-      --techgrid-opacity: 0;
-      --blue-opacity: 0;
-      --solar-opacity: 0;
-      --noir-opacity: 0;
+      --clock-bg: rgba(22, 10, 38, 0.88);
     }
 
     [data-theme="light"] {
       --bg-base: #f7f5f0;
       --bg-gradient: radial-gradient(circle at 15% 15%, #ffffff 0%, #f4f1ea 60%, #eae5da 100%);
-      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-bg: rgba(255, 255, 255, 0.95);
       --card-border: rgba(168, 134, 84, 0.28);
       --input-bg: #faf9f6;
       --accent: #9c7a44;
@@ -156,24 +137,17 @@
       --danger: #c93b3b;
       --success: #257a55;
       --select-bg: #ffffff;
-      --shadow-card: 0 20px 45px rgba(45, 38, 25, 0.08);
+      --shadow-card: 0 16px 32px rgba(45, 38, 25, 0.08);
       --hero-overlay: linear-gradient(135deg, rgba(250, 248, 244, 0.92) 0%, rgba(244, 240, 232, 0.78) 55%, rgba(238, 232, 221, 0.90) 100%);
-      --clock-bg: rgba(255, 255, 255, 0.85);
-      --glitter-opacity: 0;
-      --crimson-opacity: 0;
-      --gothic-opacity: 0;
-      --techgrid-opacity: 0;
-      --blue-opacity: 0;
-      --solar-opacity: 1;
-      --noir-opacity: 0;
+      --clock-bg: rgba(255, 255, 255, 0.92);
     }
 
     [data-theme="dark"] {
       --bg-base: #0c0d10;
       --bg-gradient: radial-gradient(circle at 20% 12%, #1d2029 0%, #0c0d10 60%, #07080a 100%);
-      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-bg: rgba(20, 22, 28, 0.92);
       --card-border: rgba(212, 184, 134, 0.24);
-      --input-bg: rgba(0, 0, 0, 0.35);
+      --input-bg: rgba(8, 9, 12, 0.75);
       --accent: #d4b886;
       --accent-light: #f0dcb6;
       --accent-text: #0c0d10;
@@ -182,16 +156,9 @@
       --danger: #e87c7c;
       --success: #7fd1ae;
       --select-bg: #15171e;
-      --shadow-card: 0 24px 50px rgba(0, 0, 0, 0.55);
+      --shadow-card: 0 18px 36px rgba(0, 0, 0, 0.45);
       --hero-overlay: linear-gradient(135deg, rgba(10, 11, 14, 0.88) 0%, rgba(20, 23, 30, 0.72) 55%, rgba(9, 10, 13, 0.88) 100%);
-      --clock-bg: rgba(14, 16, 21, 0.78);
-      --glitter-opacity: 0;
-      --crimson-opacity: 0;
-      --gothic-opacity: 0;
-      --techgrid-opacity: 0;
-      --blue-opacity: 0;
-      --solar-opacity: 0;
-      --noir-opacity: 1;
+      --clock-bg: rgba(14, 16, 21, 0.88);
     }
 
     :root {
@@ -215,111 +182,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* =========================================
-       ADEREÇOS VISUAIS POR TEMA
-       ========================================= */
-    .corner-ornament {
-      position: fixed;
-      width: 245px;
-      height: 245px;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-      z-index: 4;
-      will-change: opacity;
-    }
-
-    .ornament-top-left {
-      top: -8px;
-      left: -8px;
-    }
-
-    .ornament-bottom-right {
-      bottom: -8px;
-      right: -8px;
-      transform: rotate(180deg);
-    }
-
-    /* Adereços imperiais/geométricos em vermelho e ouro amarelo */
-    .crimson-ornament {
-      opacity: var(--crimson-opacity);
-      filter: drop-shadow(0 6px 16px rgba(255, 190, 11, 0.25));
-    }
-
-    .gothic-ornament {
-      opacity: var(--gothic-opacity);
-      filter: drop-shadow(0 0 12px rgba(184, 124, 255, 0.35));
-    }
-
-    .techgrid-ornament {
-      opacity: var(--techgrid-opacity);
-    }
-
-    .blue-ornament {
-      opacity: var(--blue-opacity);
-      filter: drop-shadow(0 0 12px rgba(92, 179, 255, 0.35));
-    }
-
-    .solar-ornament {
-      opacity: var(--solar-opacity);
-    }
-
-    .noir-ornament {
-      opacity: var(--noir-opacity);
-    }
-
-    .glitter-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: var(--glitter-opacity);
-      transition: opacity 0.35s ease;
-      z-index: 0;
-      background-image:
-        radial-gradient(2px 2px at 12% 18%, #ffffff 90%, transparent),
-        radial-gradient(2.5px 2.5px at 28% 42%, #ff9ec4 90%, transparent),
-        radial-gradient(2px 2px at 45% 14%, #ffffff 90%, transparent),
-        radial-gradient(3px 3px at 68% 26%, #ffd1e3 90%, transparent),
-        radial-gradient(2px 2px at 84% 19%, #ffffff 90%, transparent),
-        radial-gradient(2.5px 2.5px at 18% 76%, #ff85b3 90%, transparent),
-        radial-gradient(2px 2px at 54% 82%, #ffffff 90%, transparent),
-        radial-gradient(3px 3px at 78% 72%, #ffb3d1 90%, transparent),
-        radial-gradient(2px 2px at 91% 55%, #ffffff 90%, transparent);
-      background-size: 380px 380px;
-    }
-
-    [data-theme="purple"] .glitter-layer {
-      background-image:
-        radial-gradient(2px 2px at 12% 18%, #ffffff 90%, transparent),
-        radial-gradient(2.5px 2.5px at 28% 42%, #e2b8ff 90%, transparent),
-        radial-gradient(2px 2px at 45% 14%, #ffffff 90%, transparent),
-        radial-gradient(3px 3px at 68% 26%, #f3dcff 90%, transparent),
-        radial-gradient(2px 2px at 84% 19%, #ffffff 90%, transparent),
-        radial-gradient(2.5px 2.5px at 18% 76%, #d494ff 90%, transparent),
-        radial-gradient(2px 2px at 54% 82%, #ffffff 90%, transparent),
-        radial-gradient(3px 3px at 78% 72%, #e7c2ff 90%, transparent),
-        radial-gradient(2px 2px at 91% 55%, #ffffff 90%, transparent);
-    }
-
-    [data-theme="blue"] .glitter-layer {
-      background-image:
-        radial-gradient(2px 2px at 15% 22%, #ffffff 90%, transparent),
-        radial-gradient(2.5px 2.5px at 32% 46%, #7cc4ff 90%, transparent),
-        radial-gradient(2px 2px at 50% 16%, #ffffff 90%, transparent),
-        radial-gradient(3px 3px at 72% 28%, #bfe3ff 90%, transparent),
-        radial-gradient(2px 2px at 86% 20%, #ffffff 90%, transparent),
-        radial-gradient(2.5px 2.5px at 22% 78%, #5cb3ff 90%, transparent),
-        radial-gradient(2px 2px at 58% 84%, #ffffff 90%, transparent),
-        radial-gradient(3px 3px at 80% 70%, #a3d5ff 90%, transparent);
-    }
-
-    /* =========================================
-       1. TELA DE BOAS-VINDAS (LOGO + TEMAS + BOTÃO INICIAR)
-       ========================================= */
+    /* Tela de Boas-Vindas */
     .welcome-screen {
       position: fixed;
       inset: 0;
@@ -331,77 +198,36 @@
       align-items: center;
       justify-content: center;
       padding: 2rem;
-      overflow: hidden;
-      transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     .welcome-screen.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: scale(1.02);
-    }
-
-    .welcome-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, var(--card-border) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--card-border) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(circle at center, rgba(0,0,0,0.42) 0%, transparent 72%);
-      -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.42) 0%, transparent 72%);
-      pointer-events: none;
-      opacity: 0.45;
-      z-index: 0;
-    }
-
-    .welcome-tech-corner {
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      pointer-events: none;
-      opacity: 0.75;
-      z-index: 0;
-    }
-
-    .welcome-tech-tl {
-      top: 0;
-      left: 0;
-    }
-
-    .welcome-tech-br {
-      bottom: 0;
-      right: 0;
-      transform: rotate(180deg);
     }
 
     .welcome-center {
-      position: relative;
-      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.65rem;
-      animation: fadeIn 0.45s ease;
+      gap: 1.6rem;
     }
 
     .welcome-logo-box {
       display: inline-flex;
       align-items: center;
-      gap: 1.15rem;
+      gap: 1.1rem;
       padding: 1.1rem 2rem;
       border-radius: 70px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: var(--shadow-card), 0 0 40px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--shadow-card);
     }
 
     .welcome-logo-icon {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       flex-shrink: 0;
     }
 
@@ -412,10 +238,8 @@
 
     .welcome-logo-text strong {
       display: block;
-      font-family: var(--font-body);
       font-size: clamp(1.5rem, 4vw, 1.95rem);
       font-weight: 700;
-      letter-spacing: 0.04em;
       color: var(--accent-light);
     }
 
@@ -426,49 +250,33 @@
       color: var(--text-muted);
     }
 
-    .welcome-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
     .btn-iniciar {
       background: var(--accent);
       color: var(--accent-text);
       border: none;
-      padding: 1.05rem 3.2rem;
+      padding: 1rem 3rem;
       border-radius: 50px;
       font-family: var(--font-body);
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
-      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, filter 0.18s ease;
     }
 
     .btn-iniciar:hover {
       transform: translateY(-2px);
-      filter: brightness(1.08);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.4);
+      filter: brightness(1.06);
     }
 
-    /* =========================================
-       CONTAINER PRINCIPAL DO PORTAL
-       ========================================= */
+    /* Container Principal */
     .container {
       width: 100%;
       max-width: 820px;
-      position: relative;
-      z-index: 2;
     }
 
-    /* Barra Superior */
     .top-bar {
-      position: relative;
-      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -476,8 +284,6 @@
       gap: 0.8rem;
       margin-bottom: 1.8rem;
       background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--card-border);
       padding: 0.65rem 0.9rem;
       border-radius: 50px;
@@ -500,7 +306,7 @@
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .nav-btn:hover {
@@ -513,143 +319,22 @@
       font-weight: 600;
     }
 
-    /* Menu Dropdown de Temas */
-    .theme-dropdown {
-      position: relative;
-      z-index: 100;
-    }
-
-    .theme-trigger {
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 0.52rem 1.1rem;
-      border-radius: 50px;
-      font-family: var(--font-body);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .theme-trigger:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .theme-menu {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      top: calc(100% + 0.55rem);
-      min-width: 215px;
-      background: var(--select-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 0.45rem;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
-      display: none;
-      flex-direction: column;
-      gap: 0.25rem;
-      z-index: 200;
-      animation: menuPop 0.16s ease;
-    }
-
-    @keyframes menuPop {
-      from { opacity: 0; transform: translate(-50%, -6px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
-
-    .theme-menu.open {
-      display: flex;
-    }
-
-    .theme-option {
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      padding: 0.55rem 0.8rem;
-      border-radius: 10px;
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-      transition: background-color 0.15s ease;
-    }
-
-    .theme-option:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    [data-theme="light"] .theme-option:hover,
-    [data-theme="pink"] .theme-option:hover {
-      background: rgba(0, 0, 0, 0.06);
-    }
-
-    .theme-option-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .theme-option .check-mark {
-      color: var(--accent);
-      font-weight: 700;
-      opacity: 0;
-    }
-
-    .theme-option.active .check-mark {
-      opacity: 1;
-    }
-
-    .theme-option.active {
-      font-weight: 700;
-      color: var(--accent-light);
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    /* Seções / Páginas */
     .page-section {
-      position: relative;
-      z-index: 1;
       display: none;
-      animation: fadeIn 0.22s ease;
     }
 
     .page-section.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =========================================
-       PÁGINA INICIAL DO PORTAL
-       ========================================= */
+    /* Página Inicial */
     .home-hero {
       position: relative;
-      z-index: 1;
       border-radius: 26px;
       overflow: hidden;
       border: 1px solid var(--card-border);
-      box-shadow: var(--shadow-card), inset 0 0 60px rgba(0, 0, 0, 0.35);
-      min-height: 450px;
+      box-shadow: var(--shadow-card);
+      min-height: 440px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -671,9 +356,6 @@
       position: absolute;
       inset: 0;
       background: var(--hero-overlay);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45);
       z-index: 1;
     }
 
@@ -692,8 +374,6 @@
       bottom: 1.15rem;
       z-index: 3;
       background: var(--clock-bg);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 0.45rem 0.85rem;
@@ -703,8 +383,6 @@
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--accent-light);
-      letter-spacing: 0.04em;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     .hero-clock span.clock-dot {
@@ -721,11 +399,9 @@
       gap: 0.85rem;
       padding: 0.65rem 1.35rem;
       border-radius: 60px;
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--card-bg);
       border: 1px solid var(--card-border);
-      backdrop-filter: blur(10px);
       margin-bottom: 1.5rem;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     }
 
     .brand-icon {
@@ -741,10 +417,8 @@
 
     .brand-text strong {
       display: block;
-      font-family: var(--font-body);
       font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       color: var(--accent-light);
     }
 
@@ -774,12 +448,11 @@
       font-weight: 700;
       color: var(--accent-light);
       line-height: 1.08;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
     }
 
     .home-hero p, .page-header p {
       color: var(--text-main);
-      opacity: 0.88;
+      opacity: 0.9;
       font-size: 0.98rem;
       margin-top: 0.75rem;
       max-width: 520px;
@@ -806,18 +479,16 @@
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease, filter 0.2s ease;
+      transition: transform 0.18s ease, filter 0.18s ease;
     }
 
     .btn-main:hover {
       transform: translateY(-2px);
-      filter: brightness(1.07);
+      filter: brightness(1.06);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(8px);
+      background: var(--card-bg);
       color: var(--text-main);
       border: 1px solid var(--accent);
       padding: 0.95rem 2.2rem;
@@ -826,12 +497,11 @@
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.18s ease;
     }
 
     .btn-secondary:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.14);
     }
 
     .page-header {
@@ -839,11 +509,76 @@
       margin-bottom: 1.8rem;
     }
 
+    /* Página Exclusiva de Temas */
+    .theme-page-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+      padding: 1.2rem 0;
+    }
+
+    .theme-cycle-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .theme-arrow-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--accent-light);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .theme-arrow-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .theme-current-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 170px;
+      justify-content: center;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent-light);
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .theme-sequence-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
     /* Cartão Principal */
     .form-card {
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 2.2rem 2rem;
@@ -913,22 +648,16 @@
     .conditional-box {
       display: none;
       grid-column: 1 / -1;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--input-bg);
       border-left: 3px solid var(--accent);
       padding: 1rem 1.1rem;
       border-radius: 0 12px 12px 0;
-      animation: slideDown 0.2s ease;
     }
 
     .conditional-box.visible {
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
-    }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .field label {
@@ -962,7 +691,6 @@
       font-family: var(--font-body);
       font-size: 0.93rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input::placeholder, textarea::placeholder {
@@ -972,7 +700,6 @@
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(152, 201, 163, 0.16);
     }
 
     select option {
@@ -989,7 +716,6 @@
     .field.error select,
     .conditional-box.error input {
       border-color: var(--danger);
-      box-shadow: 0 0 0 3px rgba(232, 124, 124, 0.16);
     }
 
     .error-msg {
@@ -1038,18 +764,11 @@
       font-weight: 600;
       font-size: 0.96rem;
       cursor: pointer;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn-submit:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
     }
 
     .btn-submit:disabled {
       opacity: 0.65;
       cursor: not-allowed;
-      transform: none;
     }
 
     .btn-clear {
@@ -1061,12 +780,6 @@
       font-family: var(--font-body);
       font-size: 0.9rem;
       cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-clear:hover {
-      color: var(--text-main);
-      border-color: var(--accent);
     }
 
     .success-banner {
@@ -1080,18 +793,6 @@
       font-size: 0.92rem;
     }
 
-    .feedback-banner {
-      display: none;
-      margin-bottom: 1rem;
-      padding: 0.8rem 1rem;
-      border-radius: 12px;
-      background: rgba(232, 124, 124, 0.14);
-      border: 1px solid var(--danger);
-      color: var(--danger);
-      font-size: 0.86rem;
-    }
-
-    /* Lista de Cadastros Ativos */
     .records-section {
       margin-top: 2.4rem;
     }
@@ -1116,7 +817,6 @@
 
     .record-item {
       background: var(--card-bg);
-      backdrop-filter: blur(10px);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 1.2rem 1.4rem;
@@ -1145,243 +845,238 @@
       font-weight: 600;
     }
 
-    /* Seletor compacto de temas em ciclo com seta */
-    .theme-cycle-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
+    .status-deleted {
+      font-size: 0.7rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 50px;
+      background: rgba(232, 124, 124, 0.18);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .status-active {
+      font-size: 0.7rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 50px;
+      background: rgba(127, 209, 174, 0.15);
+      border: 1px solid var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .record-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .record-bio {
+      margin-top: 0.45rem;
+      font-size: 0.85rem;
+      opacity: 0.88;
+      font-style: italic;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .btn-icon {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.84rem;
+      padding: 0.36rem 0.62rem;
+      border-radius: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .contact-box {
       background: var(--input-bg);
       border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 0.42rem 0.65rem 0.42rem 0.95rem;
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+
+    .contact-box span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-box strong {
+      font-size: 1rem;
+      color: var(--accent-light);
+      word-break: break-word;
+    }
+
+    .dev-login {
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .dev-login p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .dev-panel {
+      display: none;
+    }
+
+    .dev-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .dev-topbar-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-export {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 0.52rem 1.05rem;
       border-radius: 50px;
       font-family: var(--font-body);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
-    }
-
-    .theme-current-info {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-width: 132px;
-      justify-content: flex-start;
-    }
-
-    .theme-arrow-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--card-border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--accent-light);
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
-      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
     }
 
-    .theme-arrow-btn:hover {
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .stat-card {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 0.9rem 0.95rem;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      line-height: 1.05;
+      color: var(--accent-light);
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .dev-filters-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-pill {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 0.36rem 0.85rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
-      transform: translateX(1px);
+      font-weight: 600;
     }
 
-    .theme-arrow-btn.prev:hover {
-      transform: translateX(-1px);
+    @media (max-width: 620px) {
+      .top-bar { border-radius: 22px; justify-content: center; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-card, .home-hero { padding: 2.2rem 1.25rem 4rem; }
+      .hero-clock { right: 0.85rem; bottom: 0.85rem; font-size: 0.76rem; }
     }
+  </style>
+</head>
+<body>
 
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    /* Seções / Páginas */
-<!-- ... existing ... -->
-      <div class="welcome-actions">
-        <button type="button" class="btn-iniciar" id="btnIniciarPortal">Iniciar</button>
-
-        <!-- Seletor Compacto de Temas com Seta -->
-        <div class="theme-cycle-bar" role="group" aria-label="Trocar tema visual">
-          <div class="theme-current-info">
-            <span class="dot" id="currentThemeDot" style="background: #22543d;"></span>
-            <span id="currentThemeName">Verde escuro</span>
-          </div>
-          <button type="button" class="theme-arrow-btn prev" id="prevThemeBtn" title="Tema anterior" aria-label="Tema anterior">‹</button>
-          <button type="button" class="theme-arrow-btn next" id="nextThemeBtn" title="Próximo tema" aria-label="Próximo tema">›</button>
+  <!-- Tela de Boas-Vindas -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-center">
+      <div class="welcome-logo-box" aria-label="Logo IntelliSense Tech">
+        <svg class="welcome-logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2" style="color: var(--accent);" opacity="0.85"/>
+          <path d="M16 24C16 19.58 19.58 16 24 16C28.42 16 32 19.58 32 24C32 28.42 28.42 32 24 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color: var(--accent-light);"/>
+          <circle cx="24" cy="24" r="4.5" fill="currentColor" style="color: var(--accent);"/>
+        </svg>
+        <div class="welcome-logo-text">
+          <strong>IntelliSense</strong>
+          <span>Tech</span>
         </div>
       </div>
+
+      <button type="button" class="btn-iniciar" id="btnIniciarPortal">Iniciar</button>
     </div>
   </div>
 
-  <!-- Glitter (temas Rosa, Roxo e Azul) -->
-  <div class="glitter-layer"></div>
-
-  <!-- 1. ADEREÇOS TECH / GEOMÉTRICOS (tema Verde escuro) -->
-  <svg class="corner-ornament ornament-top-left techgrid-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 165 V 48 L 48 12 H 165" stroke="#7ec49b" stroke-width="1.6" opacity="0.55"/>
-    <path d="M24 130 V 58 L 58 24 H 130" stroke="#a6d4ba" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
-    <path d="M82 12 L 104 34 H 152" stroke="#7ec49b" stroke-width="1.2" opacity="0.5"/>
-    <path d="M12 82 L 34 104 V 152" stroke="#7ec49b" stroke-width="1.2" opacity="0.5"/>
-    <rect x="42" y="42" width="12" height="12" rx="2" transform="rotate(45 48 48)" stroke="#d7f2e2" stroke-width="1.3" opacity="0.75"/>
-    <circle cx="152" cy="34" r="3" fill="#7ec49b" opacity="0.8"/>
-    <circle cx="34" cy="152" r="3" fill="#7ec49b" opacity="0.8"/>
-    <circle cx="165" cy="12" r="2.5" fill="#d7f2e2" opacity="0.7"/>
-    <circle cx="12" cy="165" r="2.5" fill="#d7f2e2" opacity="0.7"/>
-  </svg>
-
-  <svg class="corner-ornament ornament-bottom-right techgrid-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 165 V 48 L 48 12 H 165" stroke="#7ec49b" stroke-width="1.6" opacity="0.55"/>
-    <path d="M24 130 V 58 L 58 24 H 130" stroke="#a6d4ba" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
-    <path d="M82 12 L 104 34 H 152" stroke="#7ec49b" stroke-width="1.2" opacity="0.5"/>
-    <path d="M12 82 L 34 104 V 152" stroke="#7ec49b" stroke-width="1.2" opacity="0.5"/>
-    <rect x="42" y="42" width="12" height="12" rx="2" transform="rotate(45 48 48)" stroke="#d7f2e2" stroke-width="1.3" opacity="0.75"/>
-    <circle cx="152" cy="34" r="3" fill="#7ec49b" opacity="0.8"/>
-    <circle cx="34" cy="152" r="3" fill="#7ec49b" opacity="0.8"/>
-    <circle cx="165" cy="12" r="2.5" fill="#d7f2e2" opacity="0.7"/>
-    <circle cx="12" cy="165" r="2.5" fill="#d7f2e2" opacity="0.7"/>
-  </svg>
-
-  <!-- 2. ADEREÇOS VERMELHO E OURO AMARELO (tema Vermelho e ouro) -->
-  <svg class="corner-ornament ornament-top-left crimson-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 182 V 56 L 56 12 H 182" stroke="#ffbe0b" stroke-width="2" opacity="0.82"/>
-    <path d="M26 146 V 68 L 68 26 H 146" stroke="#ffd23f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/>
-    <polygon points="56,34 78,56 56,78 34,56" stroke="#ffd23f" stroke-width="1.6" fill="#5e0d1a" opacity="0.9"/>
-    <polygon points="56,44 68,56 56,68 44,56" fill="#ffbe0b" opacity="0.85"/>
-    <path d="M104 12 L 128 36 H 174" stroke="#ffd23f" stroke-width="1.4" opacity="0.72"/>
-    <path d="M12 104 L 36 128 V 174" stroke="#ffd23f" stroke-width="1.4" opacity="0.72"/>
-    <circle cx="174" cy="36" r="3.5" fill="#ffd23f"/>
-    <circle cx="36" cy="174" r="3.5" fill="#ffd23f"/>
-    <circle cx="182" cy="12" r="3" fill="#ffe680"/>
-    <circle cx="12" cy="182" r="3" fill="#ffe680"/>
-  </svg>
-
-  <svg class="corner-ornament ornament-bottom-right crimson-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 182 V 56 L 56 12 H 182" stroke="#ffbe0b" stroke-width="2" opacity="0.82"/>
-    <path d="M26 146 V 68 L 68 26 H 146" stroke="#ffd23f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/>
-    <polygon points="56,34 78,56 56,78 34,56" stroke="#ffd23f" stroke-width="1.6" fill="#5e0d1a" opacity="0.9"/>
-    <polygon points="56,44 68,56 56,68 44,56" fill="#ffbe0b" opacity="0.85"/>
-    <path d="M104 12 L 128 36 H 174" stroke="#ffd23f" stroke-width="1.4" opacity="0.72"/>
-    <path d="M12 104 L 36 128 V 174" stroke="#ffd23f" stroke-width="1.4" opacity="0.72"/>
-    <circle cx="174" cy="36" r="3.5" fill="#ffd23f"/>
-    <circle cx="36" cy="174" r="3.5" fill="#ffd23f"/>
-    <circle cx="182" cy="12" r="3" fill="#ffe680"/>
-    <circle cx="12" cy="182" r="3" fill="#ffe680"/>
-  </svg>
-
-  <!-- 3. ADEREÇOS AZUIS / ONDAS DIGITAIS (tema Azul) -->
-  <svg class="corner-ornament ornament-top-left blue-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0 185 C 45 165, 65 115, 115 95 C 155 78, 180 35, 215 0" stroke="#5cb3ff" stroke-width="2" opacity="0.78"/>
-    <path d="M0 140 C 35 125, 50 85, 90 68 C 122 54, 142 25, 170 0" stroke="#a3d5ff" stroke-width="1.3" opacity="0.55"/>
-    <circle cx="64" cy="128" r="4" fill="#5cb3ff" opacity="0.85"/>
-    <circle cx="115" cy="95" r="5" stroke="#d6ecff" stroke-width="1.5" fill="#0d1d3b"/>
-    <circle cx="164" cy="48" r="3.5" fill="#a3d5ff" opacity="0.85"/>
-    <path d="M32 32 L 54 32 L 66 44" stroke="#5cb3ff" stroke-width="1.4" opacity="0.7"/>
-    <circle cx="66" cy="44" r="2.5" fill="#d6ecff"/>
-  </svg>
-
-  <svg class="corner-ornament ornament-bottom-right blue-ornament" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0 185 C 45 165, 65 115, 115 95 C 155 78, 180 35, 215 0" stroke="#5cb3ff" stroke-width="2" opacity="0.78"/>
-    <path d="M0 140 C 35 125, 50 85, 90 68 C 122 54, 142 25, 170 0" stroke="#a3d5ff" stroke-width="1.3" opacity="0.55"/>
-    <circle cx="64" cy="128" r="4" fill="#5cb3ff" opacity="0.85"/>
-    <circle cx="115" cy="95" r="5" stroke="#d6ecff" stroke-width="1.5" fill="#0d1d3b"/>
-    <circle cx="164" cy="48" r="3.5" fill="#a3d5ff" opacity="0.85"/>
-    <path d="M32 32 L 54 32 L 66 44" stroke="#5cb3ff" stroke-width="1.4" opacity="0.7"/>
-    <circle cx="66" cy="44" r="2.5" fill="#d6ecff"/>
-  </svg>
-
-  <!-- 4. ADEREÇOS GÓTICOS (tema Roxo) -->
-  <svg class="corner-ornament ornament-top-left gothic-ornament" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0 175 C 0 82, 82 0, 175 0" stroke="#c48fff" stroke-width="2" opacity="0.8"/>
-    <path d="M0 135 C 0 60, 60 0, 135 0" stroke="#e4c4ff" stroke-width="1.3" opacity="0.55"/>
-    <path d="M22 22 L 42 58 L 22 48 L 2 58 Z" fill="#8b46d9" stroke="#d8b4fe" stroke-width="1.2" opacity="0.85"/>
-    <path d="M78 12 L 96 34 L 78 26 L 60 34 Z" fill="#8b46d9" stroke="#d8b4fe" stroke-width="1.1" opacity="0.75"/>
-    <path d="M12 78 L 34 96 L 26 78 L 34 60 Z" fill="#8b46d9" stroke="#d8b4fe" stroke-width="1.1" opacity="0.75"/>
-    <path d="M124 8 L 136 22 L 124 17 L 112 22 Z" fill="#b87cff" opacity="0.8"/>
-    <path d="M8 124 L 22 136 L 17 124 L 22 112 Z" fill="#b87cff" opacity="0.8"/>
-    <circle cx="52" cy="52" r="4" fill="#ebd6ff" opacity="0.9"/>
-    <path d="M52 44 L 54 50 L 60 52 L 54 54 L 52 60 L 50 54 L 44 52 L 50 50 Z" fill="#ffffff" opacity="0.85"/>
-  </svg>
-
-  <svg class="corner-ornament ornament-bottom-right gothic-ornament" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0 175 C 0 82, 82 0, 175 0" stroke="#c48fff" stroke-width="2" opacity="0.8"/>
-    <path d="M0 135 C 0 60, 60 0, 135 0" stroke="#e4c4ff" stroke-width="1.3" opacity="0.55"/>
-    <path d="M22 22 L 42 58 L 22 48 L 2 58 Z" fill="#8b46d9" stroke="#d8b4fe" stroke-width="1.2" opacity="0.85"/>
-    <path d="M78 12 L 96 34 L 78 26 L 60 34 Z" fill="#8b46d9" stroke="#d8b4fe" stroke-width="1.1" opacity="0.75"/>
-    <path d="M12 78 L 34 96 L 26 78 L 34 60 Z" fill="#8b46d9" stroke="#d8b4fe" stroke-width="1.1" opacity="0.75"/>
-    <path d="M124 8 L 136 22 L 124 17 L 112 22 Z" fill="#b87cff" opacity="0.8"/>
-    <path d="M8 124 L 22 136 L 17 124 L 22 112 Z" fill="#b87cff" opacity="0.8"/>
-    <circle cx="52" cy="52" r="4" fill="#ebd6ff" opacity="0.9"/>
-    <path d="M52 44 L 54 50 L 60 52 L 54 54 L 52 60 L 50 54 L 44 52 L 50 50 Z" fill="#ffffff" opacity="0.85"/>
-  </svg>
-
-  <!-- 5. ADEREÇOS CLÁSSICOS DOURADOS (tema Claro) -->
-  <svg class="corner-ornament ornament-top-left solar-ornament" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 150 V 12 H 150" stroke="#9c7a44" stroke-width="1.5" opacity="0.5"/>
-    <path d="M22 120 V 22 H 120" stroke="#b8965e" stroke-width="1" opacity="0.4"/>
-    <path d="M36 36 L 44 26 L 52 36 L 44 46 Z" fill="#9c7a44" opacity="0.65"/>
-    <circle cx="68" cy="22" r="2.2" fill="#9c7a44" opacity="0.55"/>
-    <circle cx="22" cy="68" r="2.2" fill="#9c7a44" opacity="0.55"/>
-  </svg>
-
-  <svg class="corner-ornament ornament-bottom-right solar-ornament" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 150 V 12 H 150" stroke="#9c7a44" stroke-width="1.5" opacity="0.5"/>
-    <path d="M22 120 V 22 H 120" stroke="#b8965e" stroke-width="1" opacity="0.4"/>
-    <path d="M36 36 L 44 26 L 52 36 L 44 46 Z" fill="#9c7a44" opacity="0.65"/>
-    <circle cx="68" cy="22" r="2.2" fill="#9c7a44" opacity="0.55"/>
-    <circle cx="22" cy="68" r="2.2" fill="#9c7a44" opacity="0.55"/>
-  </svg>
-
-  <!-- 6. ADEREÇOS GEOMÉTRICOS / NOIR (tema Escuro) -->
-  <svg class="corner-ornament ornament-top-left noir-ornament" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M14 140 V 14 H 140" stroke="#d4b886" stroke-width="1.6" opacity="0.55"/>
-    <path d="M28 96 V 28 H 96" stroke="#f0dcb6" stroke-width="1" opacity="0.35"/>
-    <polygon points="38,24 52,38 38,52 24,38" stroke="#d4b886" stroke-width="1.3" fill="none" opacity="0.7"/>
-    <circle cx="38" cy="38" r="2.5" fill="#f0dcb6" opacity="0.75"/>
-  </svg>
-
-  <svg class="corner-ornament ornament-bottom-right noir-ornament" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M14 140 V 14 H 140" stroke="#d4b886" stroke-width="1.6" opacity="0.55"/>
-    <path d="M28 96 V 28 H 96" stroke="#f0dcb6" stroke-width="1" opacity="0.35"/>
-    <polygon points="38,24 52,38 38,52 24,38" stroke="#d4b886" stroke-width="1.3" fill="none" opacity="0.7"/>
-    <circle cx="38" cy="38" r="2.5" fill="#f0dcb6" opacity="0.75"/>
-  </svg>
-
-  <!-- =========================================
-       PORTAL PRINCIPAL
-       ========================================= -->
+  <!-- Portal Principal -->
   <div class="container">
-    <!-- Barra Superior de Navegação -->
     <div class="top-bar">
       <nav class="nav-pills" aria-label="Navegação do site">
         <button type="button" class="nav-btn active" data-page="home">Início</button>
         <button type="button" class="nav-btn" data-page="form">Formulário</button>
+        <button type="button" class="nav-btn" data-page="themes">Temas</button>
         <button type="button" class="nav-btn" data-page="contacts">Contatos</button>
         <button type="button" class="nav-btn" data-page="dev">Desenvolvedor</button>
       </nav>
     </div>
 
-    <!-- =========================================
-         1. PÁGINA INICIAL DO PORTAL
-         ========================================= -->
+    <!-- 1. Página Inicial -->
     <section class="page-section active" id="page-home">
       <div class="home-hero">
         <img
           class="hero-bg-image"
           src="https://www.fortics.com.br/wordpress/wp-content/webp-express/webp-images/doc-root/wordpress/wp-content/uploads/2021/03/imagem-girls-in-tech-1080x675.png.webp"
           alt="Fundo tecnológico IntelliSense"
-          loading="lazy"
         />
         <div class="hero-shade"></div>
 
@@ -1391,9 +1086,6 @@
               <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2" style="color: var(--accent);" opacity="0.85"/>
               <path d="M16 24C16 19.58 19.58 16 24 16C28.42 16 32 19.58 32 24C32 28.42 28.42 32 24 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color: var(--accent-light);"/>
               <circle cx="24" cy="24" r="4.5" fill="currentColor" style="color: var(--accent);"/>
-              <circle cx="24" cy="11" r="2.2" fill="currentColor" style="color: var(--accent-light);"/>
-              <circle cx="37" cy="24" r="2.2" fill="currentColor" style="color: var(--accent-light);"/>
-              <circle cx="14" cy="31" r="2.2" fill="currentColor" style="color: var(--accent-light);"/>
             </svg>
             <div class="brand-text">
               <strong>IntelliSense</strong>
@@ -1417,9 +1109,7 @@
       </div>
     </section>
 
-    <!-- =========================================
-         2. PÁGINA FORMULÁRIO
-         ========================================= -->
+    <!-- 2. Página Formulário -->
     <section class="page-section" id="page-form">
       <div class="page-header">
         <span class="eyebrow">Cadastro</span>
@@ -1432,8 +1122,6 @@
           <span>✎ <strong>Modo de Edição:</strong> Alterando ficha selecionada</span>
           <button type="button" id="cancelEditBtn">Cancelar edição</button>
         </div>
-
-        <div class="feedback-banner" id="formFeedback"></div>
 
         <form id="cadastroForm" novalidate>
           <div class="section-label">
@@ -1565,7 +1253,6 @@
         </form>
       </div>
 
-      <!-- Cadastros Ativos -->
       <div class="records-section" id="recordsSection" style="display: none;">
         <div class="records-header">
           <h2>Cadastros Salvos (<span id="countRecords">0</span>)</h2>
@@ -1574,9 +1261,28 @@
       </div>
     </section>
 
-    <!-- =========================================
-         3. PÁGINA CONTATOS
-         ========================================= -->
+    <!-- 3. Página Exclusiva de Temas -->
+    <section class="page-section" id="page-themes">
+      <div class="page-header">
+        <span class="eyebrow">Personalização</span>
+        <h1>Temas</h1>
+        <p>Use a seta para avançar ou voltar entre os temas disponíveis.</p>
+      </div>
+
+      <div class="form-card theme-page-box">
+        <div class="theme-cycle-bar">
+          <button type="button" class="theme-arrow-btn" id="prevThemeBtn" aria-label="Tema anterior">←</button>
+          <div class="theme-current-label">
+            <span class="theme-dot" id="themeCycleDot"></span>
+            <span id="themeCycleName">Verde escuro</span>
+          </div>
+          <button type="button" class="theme-arrow-btn" id="nextThemeBtn" aria-label="Próximo tema">→</button>
+        </div>
+        <p class="theme-sequence-hint" id="themeSequenceHint">Verde escuro → Azul → Vermelho → Amarelo → Rosa → Roxo → Claro → Escuro</p>
+      </div>
+    </section>
+
+    <!-- 4. Página Contatos -->
     <section class="page-section" id="page-contacts">
       <div class="page-header">
         <span class="eyebrow">Atendimento</span>
@@ -1615,9 +1321,7 @@
       </div>
     </section>
 
-    <!-- =========================================
-         4. ABA DESENVOLVEDOR (SENHA: 123)
-         ========================================= -->
+    <!-- 5. Página Desenvolvedor -->
     <section class="page-section" id="page-dev">
       <div class="page-header">
         <span class="eyebrow">Área Restrita</span>
@@ -1646,15 +1350,11 @@
               Painel de Registros (<span id="countHistory">0</span>)
             </h2>
             <div class="dev-topbar-actions">
-              <button type="button" class="btn-export" id="refreshDataBtn">↻ Atualizar</button>
               <button type="button" class="btn-export" id="exportCsvBtn">↓ Exportar Planilha</button>
               <button type="button" class="btn-clear" id="devLogoutBtn" style="padding: 0.5rem 1rem;">Sair</button>
             </div>
           </div>
 
-          <div class="feedback-banner" id="devFeedback"></div>
-
-          <!-- Resumo Numérico (Mini-Dashboard) -->
           <div class="stats-grid">
             <div class="stat-card">
               <strong id="statAtivos">0</strong>
@@ -1678,7 +1378,6 @@
             </div>
           </div>
 
-          <!-- Busca e Filtros -->
           <div class="dev-filters-bar">
             <input type="search" id="devSearchInput" placeholder="Buscar por nome, e-mail, cidade ou curso..." />
             <div class="filter-pills" id="devFilterPills">
@@ -1697,59 +1396,38 @@
 
   <script>
     const FIREBASE_DB_URL = 'https://intellisense-portal-default-rtdb.firebaseio.com';
-    const THEME_KEY = 'portal_tema_v12';
+    const THEME_KEY = 'portal_tema_v14';
     const DEV_PASS = '123';
-    const CACHE_TTL_MS = 30000; // Reutiliza cache em memória por 30s para evitar chamadas redundantes
 
     const THEMES = [
-      { id: 'dark-green', label: 'Verde escuro', dot: '#22543d' },
-      { id: 'crimson-gold', label: 'Vermelho e ouro', dot: '#ffd23f' },
-      { id: 'blue', label: 'Azul', dot: '#5cb3ff' },
-      { id: 'pink', label: 'Rosa', dot: '#ff9ec4' },
-      { id: 'purple', label: 'Roxo', dot: '#9d4edd' },
-      { id: 'light', label: 'Claro', dot: '#f5f2eb' },
-      { id: 'dark', label: 'Escuro', dot: '#1d2029' }
+      { id: 'dark-green', name: 'Verde escuro', dot: '#22543d' },
+      { id: 'blue', name: 'Azul', dot: '#5cb3ff' },
+      { id: 'red', name: 'Vermelho', dot: '#ff5c72' },
+      { id: 'yellow', name: 'Amarelo', dot: '#facc15' },
+      { id: 'pink', name: 'Rosa', dot: '#ff9ec4' },
+      { id: 'purple', name: 'Roxo', dot: '#9d4edd' },
+      { id: 'light', name: 'Claro', dot: '#f5f2eb' },
+      { id: 'dark', name: 'Escuro', dot: '#1d2029' }
     ];
 
     let cadastrosAtivos = [];
     let historicoRegistros = [];
-    let ultimaAtualizacaoNuvem = 0;
-    let promessaCarregamentoAtual = null;
     let editIndex = null;
     let devAutenticado = false;
     let filtroStatusAtual = 'Todos';
     let termoBuscaAtual = '';
-    let temaAtualIndex = 0;
+    let ultimaLeituraNuvem = 0;
 
-    /* =========================================
-       TELA DE BOAS-VINDAS (SPLASH SCREEN)
-       ========================================= */
+    // Boas-vindas
     const welcomeScreen = document.getElementById('welcomeScreen');
-    const btnIniciarPortal = document.getElementById('btnIniciarPortal');
-
-    btnIniciarPortal.addEventListener('click', () => {
+    document.getElementById('btnIniciarPortal').addEventListener('click', () => {
       welcomeScreen.classList.add('hidden');
     });
 
-    function exibirFeedback(elementId, mensagem) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      el.textContent = mensagem;
-      el.style.display = 'block';
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => {
-        el.style.display = 'none';
-      }, 4000);
-    }
-
-    /* =========================================
-       SINCRONIZAÇÃO COM FIREBASE + CACHE EM MEMÓRIA
-       ========================================= */
-    async function carregarDadosNuvem(forcarAtualizacao = false) {
+    // Firebase com cache curto para evitar travamentos
+    async function carregarDadosNuvem(forcar = false) {
       const agora = Date.now();
-      const cacheValido = !forcarAtualizacao && ultimaAtualizacaoNuvem > 0 && (agora - ultimaAtualizacaoNuvem) < CACHE_TTL_MS;
-
-      if (cacheValido) {
+      if (!forcar && ultimaLeituraNuvem && (agora - ultimaLeituraNuvem) < 15000) {
         renderizarCadastros();
         if (devAutenticado) {
           atualizarEstatisticasDev();
@@ -1758,48 +1436,31 @@
         return;
       }
 
-      if (promessaCarregamentoAtual) {
-        return promessaCarregamentoAtual;
-      }
+      try {
+        const [resAtivos, resHist] = await Promise.all([
+          fetch(`${FIREBASE_DB_URL}/cadastros_ativos.json`),
+          fetch(`${FIREBASE_DB_URL}/historico.json`)
+        ]);
+        const dadosAtivos = await resAtivos.json();
+        const dadosHist = await resHist.json();
 
-      promessaCarregamentoAtual = (async () => {
-        try {
-          const [resAtivos, resHist] = await Promise.all([
-            fetch(`${FIREBASE_DB_URL}/cadastros_ativos.json`),
-            fetch(`${FIREBASE_DB_URL}/historico.json`)
-          ]);
+        cadastrosAtivos = Array.isArray(dadosAtivos) ? dadosAtivos.filter(Boolean) : [];
+        historicoRegistros = Array.isArray(dadosHist) ? dadosHist.filter(Boolean) : [];
+        ultimaLeituraNuvem = Date.now();
 
-          if (!resAtivos.ok || !resHist.ok) {
-            throw new Error('Falha na resposta do Firebase');
-          }
-
-          const dadosAtivos = await resAtivos.json();
-          const dadosHist = await resHist.json();
-
-          cadastrosAtivos = Array.isArray(dadosAtivos) ? dadosAtivos.filter(Boolean) : [];
-          historicoRegistros = Array.isArray(dadosHist) ? dadosHist.filter(Boolean) : [];
-          ultimaAtualizacaoNuvem = Date.now();
-
-          renderizarCadastros();
-          if (devAutenticado) {
-            atualizarEstatisticasDev();
-            renderizarHistorico();
-          }
-        } catch (err) {
-          console.error('Erro ao carregar dados do Firebase:', err);
-          exibirFeedback('formFeedback', 'Não foi possível sincronizar com a nuvem no momento.');
-          exibirFeedback('devFeedback', 'Não foi possível atualizar os registros da nuvem.');
-        } finally {
-          promessaCarregamentoAtual = null;
+        renderizarCadastros();
+        if (devAutenticado) {
+          atualizarEstatisticasDev();
+          renderizarHistorico();
         }
-      })();
-
-      return promessaCarregamentoAtual;
+      } catch (err) {
+        console.error('Erro ao carregar dados do Firebase:', err);
+      }
     }
 
     async function salvarDadosNuvem() {
       try {
-        const [resAtivos, resHist] = await Promise.all([
+        await Promise.all([
           fetch(`${FIREBASE_DB_URL}/cadastros_ativos.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
@@ -1811,23 +1472,14 @@
             body: JSON.stringify(historicoRegistros)
           })
         ]);
-
-        if (!resAtivos.ok || !resHist.ok) {
-          throw new Error('Falha ao gravar no Firebase');
-        }
-
-        ultimaAtualizacaoNuvem = Date.now();
+        ultimaLeituraNuvem = Date.now();
       } catch (err) {
         console.error('Erro ao salvar dados no Firebase:', err);
-        exibirFeedback('formFeedback', 'Erro ao salvar os dados na nuvem. Tente novamente.');
       }
     }
 
-    /* =========================================
-       RELÓGIO NO CANTO INFERIOR DIREITO
-       ========================================= */
+    // Relógio
     const heroClockText = document.getElementById('heroClockText');
-
     function atualizarRelogio() {
       const agora = new Date();
       heroClockText.textContent = agora.toLocaleTimeString('pt-BR', {
@@ -1836,33 +1488,26 @@
         second: '2-digit'
       });
     }
-
     atualizarRelogio();
     setInterval(atualizarRelogio, 1000);
 
-    /* =========================================
-       NAVEGAÇÃO ENTRE TELAS
-       ========================================= */
+    // Navegação
     const navButtons = document.querySelectorAll('.nav-btn');
     const pageSections = document.querySelectorAll('.page-section');
 
-    function irParaPagina(pageName) {
+    async function irParaPagina(pageName) {
       pageSections.forEach(sec => sec.classList.remove('active'));
       navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageName));
 
       const target = document.getElementById(`page-${pageName}`);
       if (target) target.classList.add('active');
 
-      if (pageName === 'form') {
-        renderizarCadastros();
-        carregarDadosNuvem(false);
-      } else if (pageName === 'dev') {
-        atualizarVisaoDev();
-        if (devAutenticado) {
-          carregarDadosNuvem(false);
-        }
+      if (pageName === 'form' || pageName === 'dev') {
+        await carregarDadosNuvem();
       }
-
+      if (pageName === 'dev') {
+        atualizarVisaoDev();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1870,53 +1515,50 @@
       btn.addEventListener('click', () => irParaPagina(btn.dataset.page));
     });
 
-    /* =========================================
-       SELETOR DE TEMAS VISUAIS EM CICLO COM SETA
-       ========================================= */
-    const currentThemeDot = document.getElementById('currentThemeDot');
-    const currentThemeName = document.getElementById('currentThemeName');
-    const prevThemeBtn = document.getElementById('prevThemeBtn');
-    const nextThemeBtn = document.getElementById('nextThemeBtn');
+    // Seletor de Temas com Setas na Página "Temas"
+    const themeCycleName = document.getElementById('themeCycleName');
+    const themeCycleDot = document.getElementById('themeCycleDot');
+    const themeSequenceHint = document.getElementById('themeSequenceHint');
+    let indiceTemaAtual = 0;
 
-    function aplicarTema(temaId) {
-      const idx = THEMES.findIndex(t => t.id === temaId);
-      temaAtualIndex = idx >= 0 ? idx : 0;
-      const temaObj = THEMES[temaAtualIndex];
+    function atualizarDicaSequencia() {
+      const ordenado = THEMES.map((t, idx) =>
+        idx === indiceTemaAtual ? `[${t.name}]` : t.name
+      );
+      themeSequenceHint.textContent = ordenado.join(' → ');
+    }
+
+    function aplicarTemaPorIndice(idx) {
+      indiceTemaAtual = (idx + THEMES.length) % THEMES.length;
+      const temaObj = THEMES[indiceTemaAtual];
 
       document.documentElement.setAttribute('data-theme', temaObj.id);
-      currentThemeDot.style.background = temaObj.dot;
-      currentThemeName.textContent = temaObj.label;
+      themeCycleName.textContent = temaObj.name;
+      themeCycleDot.style.background = temaObj.dot;
+      atualizarDicaSequencia();
 
       try {
         localStorage.setItem(THEME_KEY, temaObj.id);
-      } catch (e) {
-        // Ignora bloqueio de storage em ambientes restritos
-      }
+      } catch (_) {}
     }
 
-    function trocarTemaPorDelta(delta) {
-      const total = THEMES.length;
-      const proximoIdx = (temaAtualIndex + delta + total) % total;
-      aplicarTema(THEMES[proximoIdx].id);
-    }
+    document.getElementById('nextThemeBtn').addEventListener('click', () => {
+      aplicarTemaPorIndice(indiceTemaAtual + 1);
+    });
 
-    prevThemeBtn.addEventListener('click', () => trocarTemaPorDelta(-1));
-    nextThemeBtn.addEventListener('click', () => trocarTemaPorDelta(1));
+    document.getElementById('prevThemeBtn').addEventListener('click', () => {
+      aplicarTemaPorIndice(indiceTemaAtual - 1);
+    });
 
+    let temaSalvo = null;
     try {
-      const temaSalvo = localStorage.getItem(THEME_KEY);
-      if (temaSalvo && temaSalvo !== 'vines-green') {
-        aplicarTema(temaSalvo);
-      } else {
-        aplicarTema('dark-green');
-      }
-    } catch (e) {
-      aplicarTema('dark-green');
-    }
+      temaSalvo = localStorage.getItem(THEME_KEY);
+    } catch (_) {}
 
-    /* =========================================
-       CAMPOS CONDICIONAIS
-       ========================================= */
+    const idxInicial = THEMES.findIndex(t => t.id === temaSalvo);
+    aplicarTemaPorIndice(idxInicial >= 0 ? idxInicial : 0);
+
+    // Campos condicionais
     const perfilSelect = document.getElementById('perfil');
     const condEstudante = document.getElementById('cond-estudante');
     const condTech = document.getElementById('cond-tech');
@@ -1930,12 +1572,9 @@
       condProfessor.classList.toggle('visible', valor === 'Professor');
       condOutro.classList.toggle('visible', valor === 'Outro');
     }
-
     perfilSelect.addEventListener('change', atualizarCamposCondicionais);
 
-    /* =========================================
-       FORMULÁRIO, EDIÇÃO E HISTÓRICO
-       ========================================= */
+    // Formulário
     const form = document.getElementById('cadastroForm');
     const submitBtn = document.getElementById('submitBtn');
     const editModeBar = document.getElementById('editModeBar');
@@ -1948,9 +1587,7 @@
 
     function formatarDataBR(isoDate) {
       if (!isoDate) return '';
-      const partes = isoDate.split('-');
-      if (partes.length !== 3) return isoDate;
-      const [ano, mes, dia] = partes;
+      const [ano, mes, dia] = isoDate.split('-');
       return `${dia}/${mes}/${ano}`;
     }
 
@@ -2021,7 +1658,7 @@
       }
 
       if (!termos.checked) {
-        exibirFeedback('formFeedback', 'Marque a caixa de confirmação antes de enviar.');
+        alert('Marque a caixa de confirmação antes de enviar.');
         valido = false;
       }
 
@@ -2042,7 +1679,6 @@
 
     function editarCadastro(index) {
       const item = cadastrosAtivos[index];
-      if (!item) return;
       editIndex = index;
 
       document.getElementById('nome').value = item.nome;
@@ -2067,24 +1703,25 @@
     }
 
     async function removerCadastro(index) {
-      if (editIndex === index) sairModoEdicao();
-      const removido = cadastrosAtivos[index];
-      if (!removido) return;
+      if (confirm('Deseja remover este cadastro?')) {
+        if (editIndex === index) sairModoEdicao();
+        const removido = cadastrosAtivos[index];
 
-      historicoRegistros.unshift({
-        ...removido,
-        acao: 'Removido',
-        registradoEm: new Date().toLocaleString('pt-BR')
-      });
+        historicoRegistros.unshift({
+          ...removido,
+          acao: 'Removido',
+          registradoEm: new Date().toLocaleString('pt-BR')
+        });
 
-      cadastrosAtivos.splice(index, 1);
-      renderizarCadastros();
-      if (devAutenticado) {
-        atualizarEstatisticasDev();
-        renderizarHistorico();
+        cadastrosAtivos.splice(index, 1);
+        await salvarDadosNuvem();
+
+        renderizarCadastros();
+        if (devAutenticado) {
+          atualizarEstatisticasDev();
+          renderizarHistorico();
+        }
       }
-
-      await salvarDadosNuvem();
     }
 
     function montarDetalhesExtras(item) {
@@ -2101,6 +1738,12 @@
       ].filter(Boolean).join(' • ');
     }
 
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
+    }
+
     function renderizarCadastros() {
       if (cadastrosAtivos.length === 0) {
         recordsSection.style.display = 'none';
@@ -2109,7 +1752,6 @@
 
       recordsSection.style.display = 'block';
       countRecords.textContent = cadastrosAtivos.length;
-
       const fragment = document.createDocumentFragment();
 
       cadastrosAtivos.forEach((item, index) => {
@@ -2141,9 +1783,7 @@
       recordsList.replaceChildren(fragment);
     }
 
-    /* =========================================
-       PAINEL DO DESENVOLVEDOR: ESTATÍSTICAS, BUSCA, FILTRO E CSV
-       ========================================= */
+    // Desenvolvedor
     function atualizarEstatisticasDev() {
       document.getElementById('statAtivos').textContent = cadastrosAtivos.length;
       document.getElementById('statEstudante').textContent = cadastrosAtivos.filter(i => i.perfil === 'Estudante').length;
@@ -2185,7 +1825,6 @@
       }
 
       const fragment = document.createDocumentFragment();
-
       filtrados.forEach(item => {
         const div = document.createElement('div');
         div.className = 'record-item';
@@ -2233,23 +1872,9 @@
       });
     });
 
-    document.getElementById('refreshDataBtn').addEventListener('click', async () => {
-      await carregarDadosNuvem(true);
-    });
-
-    function formatarCelulaExcelTexto(valor) {
-      const limpo = String(valor || '').replace(/"/g, '""');
-      return `"=""${limpo}"""`;
-    }
-
-    function formatarCelulaCsvPadrao(valor) {
-      const limpo = String(valor || '').replace(/"/g, '""');
-      return `"${limpo}"`;
-    }
-
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
       if (historicoRegistros.length === 0) {
-        exibirFeedback('devFeedback', 'Não há registros para exportar ainda.');
+        alert('Não há registros para exportar ainda.');
         return;
       }
 
@@ -2269,22 +1894,23 @@
       const linhas = historicoRegistros.map(item => {
         const detalheCat = item.curso || item.stack || item.disciplina || item.outroPerfil || '';
         const dataFormatada = formatarDataBR(item.nascimento);
+        const dataExcelTexto = dataFormatada ? `="${dataFormatada}"` : '';
 
         return [
-          formatarCelulaCsvPadrao(item.acao || 'Cadastrado'),
-          formatarCelulaCsvPadrao(item.nome || ''),
-          dataFormatada ? formatarCelulaExcelTexto(dataFormatada) : formatarCelulaCsvPadrao(''),
-          formatarCelulaCsvPadrao(item.email || ''),
-          formatarCelulaCsvPadrao(item.perfil || ''),
-          formatarCelulaCsvPadrao(detalheCat),
-          formatarCelulaCsvPadrao(item.telefone || ''),
-          formatarCelulaCsvPadrao(item.cidade || ''),
-          formatarCelulaCsvPadrao((item.observacoes || '').replace(/\r?\n/g, ' ')),
-          formatarCelulaCsvPadrao(item.registradoEm || '')
-        ].join(';');
+          item.acao || 'Cadastrado',
+          item.nome || '',
+          dataExcelTexto,
+          item.email || '',
+          item.perfil || '',
+          detalheCat,
+          item.telefone || '',
+          item.cidade || '',
+          (item.observacoes || '').replace(/\r?\n/g, ' '),
+          item.registradoEm || ''
+        ].map(valor => `"${String(valor).replace(/"/g, '""')}"`).join(';');
       });
 
-      const csvConteudo = '\uFEFF' + [cabecalho.join(';'), ...linhas].join('\r\n');
+      const csvConteudo = '\uFEFF' + [cabecalho.join(';'), ...linhas].join('\n');
       const blob = new Blob([csvConteudo], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
 
@@ -2297,12 +1923,6 @@
       URL.revokeObjectURL(url);
     });
 
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text || '';
-      return div.innerHTML;
-    }
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!validarCampos()) return;
@@ -2310,6 +1930,8 @@
       submitBtn.disabled = true;
       const textoOriginalBtn = submitBtn.textContent;
       submitBtn.textContent = 'Salvando...';
+
+      await carregarDadosNuvem(true);
 
       const perfil = perfilSelect.value;
 
@@ -2339,28 +1961,25 @@
         successBanner.innerHTML = '✦ <strong>Cadastro concluído com sucesso!</strong>';
       }
 
-      renderizarCadastros();
-      if (devAutenticado) {
-        atualizarEstatisticasDev();
-        renderizarHistorico();
-      }
-
       await salvarDadosNuvem();
 
       submitBtn.disabled = false;
       submitBtn.textContent = textoOriginalBtn;
 
       sairModoEdicao();
+      renderizarCadastros();
+      if (devAutenticado) {
+        atualizarEstatisticasDev();
+        renderizarHistorico();
+      }
+
       successBanner.style.display = 'block';
-      clearTimeout(successBanner._timer);
-      successBanner._timer = setTimeout(() => {
+      setTimeout(() => {
         successBanner.style.display = 'none';
       }, 4000);
     });
 
-    /* =========================================
-       LOGIN DA ABA DESENVOLVEDOR
-       ========================================= */
+    // Login Dev
     const devLoginBox = document.getElementById('devLoginBox');
     const devPanel = document.getElementById('devPanel');
     const devPassword = document.getElementById('devPassword');
@@ -2385,8 +2004,8 @@
         fieldDevPass.classList.remove('error');
         devPassword.value = '';
         devAutenticado = true;
+        await carregarDadosNuvem();
         atualizarVisaoDev();
-        await carregarDadosNuvem(false);
       } else {
         fieldDevPass.classList.add('error');
       }
@@ -2401,7 +2020,7 @@
       atualizarVisaoDev();
     });
 
-    carregarDadosNuvem(true);
+    carregarDadosNuvem();
   </script>
 </body>
 </html>
